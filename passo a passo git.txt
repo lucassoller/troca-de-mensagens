@@ -1,0 +1,25 @@
+Configurando:
+1- fazer download do git em git-scm.com/downloads;
+2- criar uma pasta na área de trabalho;
+3- ir no repositório do github e apertar no botao "Clone or Download";
+4- copiar URL;
+5- clicar com o botão direito na pasta da area de trabalho e apertar "git bash here";
+6- escrever git clone e copiar a url e enviar;
+Ex: git clone https://guthub...;
+Isso vai criar o repositorio com tudo o que já tem salvo
+
+Comandos:
+git clone: clona o repositório;
+git add . :salva todas alterações;
+git status: vê o status das alterações (logo depois do add. vai aparecer que estao aguardando para serem commitadas);
+git commit -m "alguma mensagem aqui": commita as alterações feitas com uma mensagem;
+git push: envia todas alterações;
+git pull: pega todas alterações feitas por outros usuários; (ex: ananda alterou algo e commitou e deu push, nicole vai ter que dar pull)
+Tem que dar pull antes de dar  push (se tiver alterações feitas por outro)
+
+Nao alterem a mesma classe!!
+Git clone só na primeira vez depois a partir do git add . até o push
+
+Talvez precise configurar no início ñ lembro:
+git config --global user.name "nome de usuario"
+git config --global user.email "email"
