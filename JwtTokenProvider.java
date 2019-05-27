@@ -1,0 +1,53 @@
+package com.example.demo;
+
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+@Component
+	public class JwtTokenProvider {
+
+	    @Value("${security.jwt.secret}")
+	    private String jwtSecret;
+
+	    @Value("${security.jwt.expiration}")
+	    private int jwtExpiration;
+
+	    public String generateToken(Authentication authentication) {
+
+	        UsuarioPrincipal userPrincipal = (UsuarioPrincipal) authentication.getPrincipal();
+
+	        Date now = new Date();
+	        Date expiryDate = new Date(new Date().getTime() + jwtExpiration);
+
+	        return Jwts.builder()
+	            .setSubject(Long.toString(userPrincipal.getId()))
+	            .setIssuedAt(now)
+	            .setExpiration(expiryDate)
+	            .signWith(SignatureAlgorithm.HS512, jwtSecret)
+
+	            // TODO: adicionar demais dados do usuário
+	             .claim("id", userPrincipal.getId())
+	                .claim("email",userPrincipal.getEmail())
+
+	            .compact();
+	    }
+
+	    // obtém id do usuário a partir de um token
+	    public Optional<Long> getUserId(String jwt) {
+	        try {
+	            Claims claims = parse(jwt).getBody();
+
+	            // TODO: obter demais dados do usuário
+	            // claims.get(key, class)
+
+	            return ofNullable(parseLong(claims.getSubject()));
+	        } catch (Exception ex) {
+	            return empty();
+	        }
+	    }
+
+	    private Jws<Claims> parse(String jwt) {
+	        return Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(jwt);
+	    }
+	}
