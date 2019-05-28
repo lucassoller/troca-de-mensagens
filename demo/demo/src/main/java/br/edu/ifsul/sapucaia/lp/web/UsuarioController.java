@@ -13,4 +13,39 @@ import java.util.List;
 @RestController
 public class UsuarioController {
 
+    @Autowired
+    private BuscarPorUsernameESenha buscarPorUsernameESenha;
+
+    @Autowired
+    private BuscarUsernameUsado buscarUsernameUsado;
+
+    @Autowired
+    private BuscarUsuariosPorNomeDeUsuario buscarUsuariosPorNomeDeUsuario;
+
+    @Autowired
+    private EditarUsuario editarUsuario;
+
+    @GetMapping
+    public List<Usuario> listar(){
+        return repository.findAll();
+    }
+
+    @GetMapping("/buscar/{username}/{senha}")
+    public Usuario buscarPorUsernameESenha(@PathVariable("username") String username, @PathVariable("senha") String senha){
+        return buscarPorUsernameESenha.buscar(username,senha);
+    }
+
+    @GetMapping("/buscar/{username})
+    public Usuario buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
+        return buscarUsuariosPorNomeDeUsuario.buscar(username);
+    }
+
+    @PutMapping
+    public void editar(@AuthenticationPrincipal UserPrincipal userPrincipal, @RequestBody EdicaoDto edicaoDto){
+        editarUsuario.editar(userPrincipal, edicaoDto);
+    }
+
+}
+
+
 }
