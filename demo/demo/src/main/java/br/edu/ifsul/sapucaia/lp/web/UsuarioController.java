@@ -45,7 +45,5 @@ public class UsuarioController {
         editarUsuario.editar(userPrincipal, edicaoDto);
     }
 
-}
-
-
+  }
 }
