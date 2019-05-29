@@ -1,32 +1,31 @@
-// package br.edu.ifsul.sapucaia.lp.service.mensagem;
+package br.edu.ifsul.sapucaia.lp.service.mensagem;
 
-// import java.util.List;
-// import java.util.Objects;
+import java.util.List;
+import java.util.Objects;
 
-// import org.springframework.beans.factory.annotation.Autowired;
-// import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-// import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
-// import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
-// import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
+import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
+import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
+import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
 
-// @Service
-// public class BuscarMensagemPorUsuario {
-//     @Autowired
-//     IMensagemRepository mensagemRepository;
+@Service
+public class BuscarMensagemPorUsuario {
+	@Autowired
+	IMensagemRepository mensagemRepository;
 
-//     @Autowired
-//     BuscarUsuarioPorIdService buscarUsuarioPorIdService;
+	public List<Mensagem> buscar(Usuario usuario) {
+		if (Objects.isNull(usuario)) {
+			throw new IllegalArgumentException("Usuário não cadastrado");
+		}
+        List<Mensagem> mensagens = mensagemRepository.findByRemetenteOrDestinatarioLike(usuario);
+        if(mensagens.size() == 0){
+            throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
+        }else{
+            return mensagens;
+        }
 
-//     public List<Mensagem> buscar(Long id){
-
-//         if(Objects.isNull(id)){
-//             throw new IllegalArgumentException("O id não pode estar em branco");
-//         }
-
-//         Usuario usuario = buscarUsuarioPorIdService.buscar(id);
-// 		// return null; // p nao dar erro
-
-//        return mensagemRepository.findByUsuario(usuario.getId());
-//     }
-// }
+		
+	}
+}

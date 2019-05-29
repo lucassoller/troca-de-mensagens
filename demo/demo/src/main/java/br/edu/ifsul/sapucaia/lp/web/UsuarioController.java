@@ -9,18 +9,18 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RequestMapping("/usuario")
+@RequestMapping("/public/usuario")
 @RestController
 public class UsuarioController {
 
     @Autowired
-    private BuscarPorUsernameESenha buscarPorUsernameESenha;
+    private BuscarUsernameUsadoService buscarUsernameUsado;
 
     @Autowired
-    private BuscarUsernameUsado buscarUsernameUsado;
+    private BuscarUsuariosPorNomeDeUsuarioService buscarUsuariosPorNomeDeUsuario;
 
     @Autowired
-    private BuscarUsuariosPorNomeDeUsuario buscarUsuariosPorNomeDeUsuario;
+    private EditarUsuario editarUsuario;
 
     @Autowired
     private EditarUsuario editarUsuario;
@@ -30,12 +30,7 @@ public class UsuarioController {
         return repository.findAll();
     }
 
-    @GetMapping("/buscar/{username}/{senha}")
-    public Usuario buscarPorUsernameESenha(@PathVariable("username") String username, @PathVariable("senha") String senha){
-        return buscarPorUsernameESenha.buscar(username,senha);
-    }
-
-    @GetMapping("/buscar/{username})
+    @GetMapping("/buscar/{nome})
     public Usuario buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
         return buscarUsuariosPorNomeDeUsuario.buscar(username);
     }
@@ -45,5 +40,7 @@ public class UsuarioController {
         editarUsuario.editar(userPrincipal, edicaoDto);
     }
 
-  }
-}
+}    
+
+  
+

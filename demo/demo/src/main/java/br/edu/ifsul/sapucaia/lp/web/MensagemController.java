@@ -20,30 +20,43 @@ import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
 import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
 import br.edu.ifsul.sapucaia.lp.dominio.dto.UsuarioDto;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorUsuario;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorPalavrasChave;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorRemetente;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.ExcluirMensagemService;
 
-//import com.example.demo.Mensagem;
+import com.example.demo.Mensagem;
 
-//import Repository.MensagemRepository;
-//import Service.BuscarMensagemPorIdService;
+import Repository.IMensagemRepository;
+import Service.BuscarMensagemPorIdService;
 //import Service.BuscarMensagemPorUsuario;
-//import Service.SalvarMensagemService;
+import Service.SalvarMensagemService;
 
-@Controller
 @RequestMapping("/post")
 @RestController
 public class MensagemController {
 
 	@Autowired
-	private IMensagemRepository mr;
+	private BuscarMensagemPorUsuario buscarMensagemPorUsuario;
+
+	@Autowired 
+	private BuscarMensagensPorPalavrasChave buscarMensagensPorPalavrasChave;
+
+	@Autowired
+	private BuscarMensagensPorRemetente buscarMensagensPorRemetente;
+
+	@Autowired
+	private ExcluirMensagemService excluirMensagemService;
+
+	@Autowired
+	private SalvarMensagemService salvarMensagemService;
+
 
 	@PostMapping("/post/save")
 	@ResponseBody
-	public void salvar
-			(@RequestParam(required = true) Usuario remetente,
-			@RequestParam(required = true) Usuario destinatario, 
-			@RequestParam(required = true) Timestamp dataDeEnvio,
-			@RequestParam(required = true) String conteudo) {
-		mr.save(new Mensagem(null, remetente, destinatario, dataDeEnvio, conteudo));
+	// mandar para as service de salvar mensagem
+	public void salvar(Mensagem mensagem) {
+		salvarMensagemService(mensagem);
 	}
 	// SalvarMensagemService salvarMensagemService;
 
@@ -59,8 +72,8 @@ public class MensagemController {
 	// BuscarMensagemPorUsuario buscarMensagemPorUsuario;
 	@GetMapping("/post/find/{USUARIO}")
 	@ResponseBody
-	public String buscarPorUsuario(@PathVariable("USUARIO") String u, Usuario remetente) {
-		return mr.findByRemetente(remetente);
+	public String buscarPorUsuario(Usuario usuario) {
+		return mr.findByRemetente(usuario);
 	}
 
 	@GetMapping("/post/listAll")
