@@ -78,4 +78,8 @@ public class Mensagem {
 	public Mensagem() {
 		super();
 	}
+
+	public Mensagem(Object id2, Usuario remetente2, Usuario destinatario2, java.security.Timestamp dataDeEnvio2,
+			String conteudo2) {
+	}
 }
