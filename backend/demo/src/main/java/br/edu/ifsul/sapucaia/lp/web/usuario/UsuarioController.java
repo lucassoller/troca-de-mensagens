@@ -38,6 +38,7 @@ public class UsuarioController {
     }
 
     @PutMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public void editar(@RequestBody EdicaoRequestDto edicaoDto){
         editarUsuario.editar(edicaoDto);
     }

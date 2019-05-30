@@ -9,23 +9,26 @@ import org.springframework.stereotype.Service;
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
 import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
+import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsuarioPorUsernameService;
 
 @Service
-public class BuscarMensagemPorUsuario {
+public class BuscarMensagensPorRemetenteService {
 	@Autowired
 	IMensagemRepository mensagemRepository;
 
-	public List<Mensagem> buscar(Usuario usuario) {
-		if (Objects.isNull(usuario)) {
+	@Autowired
+	BuscarUsuarioPorUsernameService buscarUsuario;
+
+	public List<Mensagem> buscar(String username) {
+		if (Objects.isNull(username) || username.isEmpty()) {
 			throw new IllegalArgumentException("Usuário não cadastrado");
 		}
-        List<Mensagem> mensagens = mensagemRepository.findByRemetenteOrDestinatarioLike(usuario);
+
+		Usuario usuario = buscarUsuario.buscar(username);
+        List<Mensagem> mensagens = mensagemRepository.findByRemetente(usuario);
         if(mensagens.size() == 0){
             throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
-        }else{
-            return mensagens;
         }
-
-		
+    	return mensagens;	
 	}
 }

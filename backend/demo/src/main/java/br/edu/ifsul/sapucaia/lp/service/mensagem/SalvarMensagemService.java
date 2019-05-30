@@ -1,26 +1,40 @@
 package br.edu.ifsul.sapucaia.lp.service.mensagem;
 
-import java.security.Timestamp;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
+import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
+import br.edu.ifsul.sapucaia.lp.dominio.dto.MensagemRequestDto;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
-import br.edu.ifsul.sapucaia.lp.security.UserPrincipal;
+import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsuarioPorUsernameService;
 
 @Service
 public class SalvarMensagemService {
     @Autowired
     IMensagemRepository mensagemRepository;
 
-    public void salvar(Mensagem mensagem){
+    @Autowired
+    BuscarUsuarioPorUsernameService buscarUsuario;
 
-        if(Objects.isNull(mensagem.getConteudo()) || mensagem.getConteudo().isEmpty()){
+    public void salvar(MensagemRequestDto mensagemDto){
+
+        if(Objects.isNull(mensagemDto.getConteudo()) || mensagemDto.getConteudo().isEmpty()){
             throw new IllegalArgumentException("O conteúdo da mensagem não pode ficar em branco");
         }
-        
+
+        if(Objects.isNull(mensagemDto.getRemetente()) || mensagemDto.getRemetente().isEmpty()){
+            throw new IllegalArgumentException("O usuário remetente não pode ficar em branco");
+        }
+
+        if(Objects.isNull(mensagemDto.getDestinatario()) || mensagemDto.getDestinatario().isEmpty()){
+            throw new IllegalArgumentException("O usuário remetente não pode ficar em branco");
+        }
+
+        Usuario remetente = buscarUsuario.buscar(mensagemDto.getRemetente());
+        Usuario destinatario = buscarUsuario.buscar(mensagemDto.getDestinatario());
+
+        Mensagem mensagem = new Mensagem(remetente, destinatario, mensagemDto.getConteudo());
         mensagemRepository.save(mensagem);
     }
-
 }

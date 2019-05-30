@@ -1,6 +1,6 @@
 package br.edu.ifsul.sapucaia.lp.dominio;
 
-import java.sql.Timestamp;
+import java.util.Date;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -22,8 +22,10 @@ public class Mensagem {
     @ManyToOne
 	@JoinColumn(name = "usuario_destinatario")
 	private Usuario destinatario;
-	private Timestamp dataDeEnvio;
-    private String conteudo;
+	private Date dataDeEnvio;
+	private String conteudo;
+	private boolean mostrarParaRemetente;
+	private boolean mostrarParaDestinatario;
     
 
 	public Integer getId() {
@@ -50,14 +52,6 @@ public class Mensagem {
 		this.destinatario = destinatario;
 	}
 
-	public Timestamp getDataDeEnvio() {
-		return dataDeEnvio;
-	}
-
-	public void setDataDeEnvio(Timestamp dataDeEnvio) {
-		this.dataDeEnvio = dataDeEnvio;
-	}
-
 	public String getConteudo() {
 		return conteudo;
 	}
@@ -66,13 +60,14 @@ public class Mensagem {
 		this.conteudo = conteudo;
 	}
 
-	public Mensagem(Integer id, Usuario remetente, Usuario destinatario, Timestamp dataDeEnvio, String conteudo) {
+	public Mensagem(Usuario remetente, Usuario destinatario, String conteudo) {
 		super();
-		this.id = id;
 		this.remetente = remetente;
 		this.destinatario = destinatario;
-		this.dataDeEnvio = dataDeEnvio;
 		this.conteudo = conteudo;
+		this.dataDeEnvio =  new Date();
+		this.mostrarParaRemetente = true;
+		this.mostrarParaDestinatario = true;
 	}
 
 	public Mensagem() {
@@ -81,5 +76,29 @@ public class Mensagem {
 
 	public Mensagem(Object id2, Usuario remetente2, Usuario destinatario2, java.security.Timestamp dataDeEnvio2,
 			String conteudo2) {
+	}
+
+	public Date getDataDeEnvio() {
+		return dataDeEnvio;
+	}
+
+	public void setDataDeEnvio(Date dataDeEnvio) {
+		this.dataDeEnvio = dataDeEnvio;
+	}
+
+	public boolean isMostrarParaRemetente() {
+		return mostrarParaRemetente;
+	}
+
+	public void setMostrarParaRemetente(boolean mostrarParaRemetente) {
+		this.mostrarParaRemetente = mostrarParaRemetente;
+	}
+
+	public boolean isMostrarParaDestinatario() {
+		return mostrarParaDestinatario;
+	}
+
+	public void setMostrarParaDestinatario(boolean mostrarParaDestinatario) {
+		this.mostrarParaDestinatario = mostrarParaDestinatario;
 	}
 }
