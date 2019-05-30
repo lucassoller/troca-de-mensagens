@@ -1,7 +1,6 @@
 package br.edu.ifsul.sapucaia.lp.dominio;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
-import java.util.List;
 import java.util.Optional;
 
 @Entity
@@ -43,6 +42,9 @@ public class Usuario {
 
     public void setFoto(String foto) {
         this.foto = foto;
+    }
+
+    public Usuario() {
     }
 
     public Usuario (String username, String senha, String foto){

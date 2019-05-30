@@ -16,9 +16,6 @@ import java.util.List;
 public class UsuarioController {
 
     @Autowired
-    private BuscarUsernameUsadoService buscarUsernameUsado;
-
-    @Autowired
     private BuscarUsuariosPorNomeDeUsuarioService buscarUsuariosPorNomeDeUsuario;
 
     @Autowired

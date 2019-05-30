@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
+import br.edu.ifsul.sapucaia.lp.dominio.dto.RegistroRequestDto;
 import br.edu.ifsul.sapucaia.lp.repository.IUsuarioRepository;
 import br.edu.ifsul.sapucaia.lp.security.password.Criptografia;
 import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsernameUsadoService;
@@ -18,19 +19,24 @@ public class SalvarUsuarioService {
 	@Autowired
 	BuscarUsernameUsadoService buscarUsernameUsadoService;
 
-	public void salvar(Usuario usuario) {
-		if (Objects.isNull(usuario)) {
+	public void salvar(RegistroRequestDto registroDto) {
+		if (Objects.isNull(registroDto)) {
 			throw new IllegalArgumentException();
 		}
-		if (Objects.isNull(usuario.getUsername()) || usuario.getUsername().isEmpty()) {
+		if (Objects.isNull(registroDto.getUsername()) || registroDto.getUsername().isEmpty()) {
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}
-		if (Objects.isNull(usuario.getSenha()) || usuario.getSenha().isEmpty()) {
+		if (Objects.isNull(registroDto.getSenha()) || registroDto.getSenha().isEmpty()) {
 			throw new IllegalArgumentException("A senha não pode estar em branco");
 		}
+		if(!registroDto.getSenha().equals(registroDto.getConfirmarSenha())){
+			throw new IllegalArgumentException("As senhas não coincidem");
+		}
 		
-		buscarUsernameUsadoService.buscar(usuario.getUsername());
+		buscarUsernameUsadoService.buscar(registroDto.getUsername());
 
+		Usuario usuario = new Usuario(registroDto.getUsername(), registroDto.getSenha(), registroDto.getFoto());
+		
 		Criptografia criptografia = new Criptografia();
 		usuario.setSenha(criptografia.criptografarSenha(usuario.getSenha()));
 		usuarioRepository.save(usuario);
