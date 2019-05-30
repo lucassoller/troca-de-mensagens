@@ -1,4 +1,4 @@
-package br.edu.ifsul.sapucaia.lp.web;
+package br.edu.ifsul.sapucaia.lp.web.mensagem;
 
 import java.nio.file.attribute.UserPrincipal;
 import java.security.Timestamp;

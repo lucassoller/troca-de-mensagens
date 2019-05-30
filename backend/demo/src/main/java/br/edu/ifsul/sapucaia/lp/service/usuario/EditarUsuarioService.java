@@ -17,7 +17,7 @@ public class EditarUsuarioService{
 	@Autowired
 	BuscarUsuarioPorUsernameService buscarUsuario;
 
-	public void alterarUsuario(EdicaoRequestDto edicaoDto){
+	public void editar(EdicaoRequestDto edicaoDto){
 		if(Objects.isNull(edicaoDto.getUsername()) || edicaoDto.getUsername().isEmpty()){
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}

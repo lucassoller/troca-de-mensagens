@@ -1,5 +1,7 @@
-package br.edu.ifsul.sapucaia.lp.web;
+package br.edu.ifsul.sapucaia.lp.web.usuario;
+
 import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
+import br.edu.ifsul.sapucaia.lp.dominio.dto.EdicaoRequestDto;
 import br.edu.ifsul.sapucaia.lp.repository.IUsuarioRepository;
 import br.edu.ifsul.sapucaia.lp.security.UserPrincipal;
 import br.edu.ifsul.sapucaia.lp.service.usuario.*;
@@ -20,7 +22,7 @@ public class UsuarioController {
     private BuscarUsuariosPorNomeDeUsuarioService buscarUsuariosPorNomeDeUsuario;
 
     @Autowired
-    private EditarUsuario editarUsuario;
+    private EditarUsuarioService editarUsuario;
 
     @Autowired
     private IUsuarioRepository usuarioRepository; 
@@ -30,17 +32,17 @@ public class UsuarioController {
 
     @GetMapping
     public List<Usuario> listar(){
-        return repository.findAll();
+        return usuarioRepository.findAll();
     }
 
-    @GetMapping("/buscar/{username})
-    public Usuario buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
+    @GetMapping("/buscar/todos/{username}")
+    public List<Usuario> buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
         return buscarUsuariosPorNomeDeUsuario.buscar(username);
     }
 
     @PutMapping
-    public void editar(@AuthenticationPrincipal UserPrincipal userPrincipal, @RequestBody EdicaoDto edicaoDto){
-        editarUsuario.editar(userPrincipal, edicaoDto);
+    public void editar(@RequestBody EdicaoRequestDto edicaoDto){
+        editarUsuario.editar(edicaoDto);
     }
 
     @DeleteMapping("/{username}")
