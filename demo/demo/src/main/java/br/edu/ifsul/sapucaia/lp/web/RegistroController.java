@@ -10,6 +10,7 @@
 @RestController
 public class RegistroController {
 
+
     @Autowired
     private SalvarUsuarioService salvarUsuarioService;
 
@@ -29,7 +30,7 @@ public class RegistroController {
     }
      
 @RequestMapping("/salvar")
-  @ResponseStatus(HttpStatus.OK)
+@ResponseStatus(HttpStatus.OK)
 @PostMapping
 public String salvar(@RequestParam(" username ") String username,
 @RequestParam("senha") String senha, @RequestParam("foto") String foto){

@@ -23,14 +23,17 @@ public class UsuarioController {
     private EditarUsuario editarUsuario;
 
     @Autowired
-    private EditarUsuario editarUsuario;
+    private IUsuarioRepository usuarioRepository; 
+
+    @Autowired
+    private RemoverUsuarioService removerUsuarioService;
 
     @GetMapping
     public List<Usuario> listar(){
         return repository.findAll();
     }
 
-    @GetMapping("/buscar/{nome})
+    @GetMapping("/buscar/{username})
     public Usuario buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
         return buscarUsuariosPorNomeDeUsuario.buscar(username);
     }
@@ -40,7 +43,13 @@ public class UsuarioController {
         editarUsuario.editar(userPrincipal, edicaoDto);
     }
 
+    @DeleteMapping("/{username}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void remover(@PathVariable("username") String username){
+        removerUsuarioService.remover(username);
+    }
 }    
 
-  
+
+
 
