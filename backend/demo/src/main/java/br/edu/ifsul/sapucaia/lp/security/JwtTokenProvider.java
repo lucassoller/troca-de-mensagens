@@ -36,7 +36,6 @@ public class JwtTokenProvider {
             .setExpiration(expiryDate)
             .signWith(SignatureAlgorithm.HS512, jwtSecret)
 
-            // TODO: adicionar demais dados do usuário
             //  .claim("id", userPrincipal.getId())
                 .claim("username",userPrincipal.getUsername())
             .compact();
@@ -47,7 +46,6 @@ public class JwtTokenProvider {
         try {
             Claims claims = parse(jwt).getBody();
 
-            // TODO: obter demais dados do usuário
             // claims.get(key, class)
 
             return ofNullable(claims.getSubject());
