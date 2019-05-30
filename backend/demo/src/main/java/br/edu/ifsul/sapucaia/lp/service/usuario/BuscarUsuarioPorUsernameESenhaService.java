@@ -6,19 +6,18 @@ import org.springframework.stereotype.Service;
 
 import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
 import br.edu.ifsul.sapucaia.lp.repository.IUsuarioRepository;
-import br.edu.ifsul.sapucaia.lp.security.password.Criptografia;
 
 @Service
-public class BuscarPorUsernameESenhaService {
+public class BuscarUsuarioPorUsernameESenhaService {
 	@Autowired
 	IUsuarioRepository usuarioRepository;
 
 	public Usuario buscar(String username, String senha) {
-		if (Objects.isNull(username)) {
+		if (Objects.isNull(username) || username.isEmpty()) {
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}
 
-		if (Objects.isNull(senha)) {
+		if (Objects.isNull(senha) || senha.isEmpty()) {
 			throw new IllegalArgumentException("A senha não pode estar em branco");
 		}
 

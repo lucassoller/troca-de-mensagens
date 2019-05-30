@@ -16,7 +16,7 @@ public class BuscarUsernameUsadoService {
 	IUsuarioRepository usuarioRepository;
 
 	public void buscar(String username) {
-		if (Objects.isNull(username)) {
+		if (Objects.isNull(username) || username.isEmpty()) {
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}
 

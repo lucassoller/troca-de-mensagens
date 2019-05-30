@@ -9,5 +9,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface IUsuarioRepository extends JpaRepository<Usuario, String> {
     Optional<Usuario> findByUsername(String username);
     Optional<Usuario> findByUsernameAndSenha(String username, String senha);
-    List<Usuario> findAllByUsernameLike(String username);
+    List<Usuario> findByUsernameContaining(String username);
 }
