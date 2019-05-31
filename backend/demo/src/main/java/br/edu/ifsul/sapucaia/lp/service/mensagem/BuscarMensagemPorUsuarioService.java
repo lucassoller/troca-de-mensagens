@@ -25,13 +25,11 @@ public class BuscarMensagemPorUsuarioService {
 		}
 
 		Usuario usuario = buscarUsuario.buscar(username);
-        List<Mensagem> mensagens = mensagemRepository.findByRemetenteOrDestinatario(usuario);
+        List<Mensagem> mensagens = mensagemRepository.queryByMensagens(usuario.getUsername());
         if(mensagens.size() == 0){
             throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
         }else{
             return mensagens;
-        }
-
-		
+        }	
 	}
 }

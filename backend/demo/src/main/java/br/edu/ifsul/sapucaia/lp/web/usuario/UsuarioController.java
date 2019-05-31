@@ -11,7 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RequestMapping("/public/usuario")
+@RequestMapping("/usuario")
 @RestController
 public class UsuarioController {
 

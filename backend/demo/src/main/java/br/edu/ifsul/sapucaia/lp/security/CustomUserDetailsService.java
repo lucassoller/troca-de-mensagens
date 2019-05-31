@@ -22,9 +22,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) {
-        // Usuario usuario = getUser(() -> usuarioRepository.findByUsuario(username));
-        // return UserPrincipal.create(usuario);
-        return null;
+        Usuario usuario = getUser(() -> usuarioRepository.findByUsername(username));
+        return UserPrincipal.create(usuario);
     }
 
     private Usuario getUser(Supplier<Optional<Usuario>> supplier) {

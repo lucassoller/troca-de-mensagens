@@ -17,7 +17,7 @@ public class BuscarMensagensPorPalavrasChave {
 			throw new IllegalArgumentException("O texto não pode ficar em branco");
 		}
 
-        List<Mensagem> mensagens = mensagemRepository.findByConteudoContaining(conteudo);
+        List<Mensagem> mensagens = mensagemRepository.findByConteudoContainingOrderByDataDeEnvioDesc(conteudo);
         if(mensagens.size() == 0){
             throw new IllegalArgumentException("Nenhuma mensagem encontrada");
         }

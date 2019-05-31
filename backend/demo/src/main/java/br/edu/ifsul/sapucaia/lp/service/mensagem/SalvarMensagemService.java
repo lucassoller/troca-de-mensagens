@@ -28,7 +28,7 @@ public class SalvarMensagemService {
         }
 
         if(Objects.isNull(mensagemDto.getDestinatario()) || mensagemDto.getDestinatario().isEmpty()){
-            throw new IllegalArgumentException("O usuário remetente não pode ficar em branco");
+            throw new IllegalArgumentException("O usuário destinatário não pode ficar em branco");
         }
 
         Usuario remetente = buscarUsuario.buscar(mensagemDto.getRemetente());

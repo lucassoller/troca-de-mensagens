@@ -15,7 +15,7 @@ public class Usuario {
     private String senha;
     private String foto;
 
-
+    @JsonIgnore
     public Optional<String> getRole() {
         return Optional.of("Usuario normal");
     }

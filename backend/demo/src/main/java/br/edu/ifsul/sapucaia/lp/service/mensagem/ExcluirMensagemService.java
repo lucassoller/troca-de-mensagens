@@ -30,16 +30,16 @@ public class ExcluirMensagemService {
         Mensagem mensagem = buscarMensagem.buscar(id);
         buscarUsuario.buscar(username);
 
-        // if(!mensagem.isMostrarParaDestinatario() && !mensagem.isMostrarParaRemetente()){
-        //     mensagemRepository.delete(mensagem);
-        // }else{
-        //     if(mensagem.getDestinatario().getUsername().equals(username)){
-        //         mensagem.setMostrarParaDestinatario(false);
-        //     }else{
-        //         mensagem.setMostrarParaRemetente(false);
-        //     }
-        //     mensagemRepository.save(mensagem);
-        // }
-        mensagemRepository.delete(mensagem);
+
+        if(mensagem.getDestinatario().getUsername().equals(username)){
+            mensagem.setMostrarParaDestinatario(false);
+            mensagemRepository.save(mensagem);
+        }else{
+            mensagem.setMostrarParaRemetente(false);
+            mensagemRepository.save(mensagem);
+        }
+        if(!mensagem.isMostrarParaDestinatario() && !mensagem.isMostrarParaRemetente()){
+            mensagemRepository.delete(mensagem);
+        }
     }
 }

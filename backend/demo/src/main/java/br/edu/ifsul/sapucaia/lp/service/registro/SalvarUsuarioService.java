@@ -29,6 +29,9 @@ public class SalvarUsuarioService {
 		if (Objects.isNull(registroDto.getSenha()) || registroDto.getSenha().isEmpty()) {
 			throw new IllegalArgumentException("A senha não pode estar em branco");
 		}
+		if (Objects.isNull(registroDto.getConfirmarSenha()) || registroDto.getConfirmarSenha().isEmpty()) {
+			throw new IllegalArgumentException("Confirme sua senha");
+		}
 		if(!registroDto.getSenha().equals(registroDto.getConfirmarSenha())){
 			throw new IllegalArgumentException("As senhas não coincidem");
 		}

@@ -23,7 +23,7 @@ public class EditarUsuarioService{
 		}
 		Usuario usuario = buscarUsuario.buscar(edicaoDto.getUsername());
 
-		if(!Objects.isNull(edicaoDto.getSenha()) && edicaoDto.getSenha().isEmpty()){
+		if(!Objects.isNull(edicaoDto.getSenha()) && !edicaoDto.getSenha().isEmpty()){
 			if(Objects.isNull(edicaoDto.getConfirmarSenha()) || edicaoDto.getConfirmarSenha().isEmpty()){
 				throw new IllegalArgumentException("Confirme sua senha");
 			}
@@ -35,7 +35,7 @@ public class EditarUsuarioService{
 			usuario.setSenha(criptografia.criptografarSenha(edicaoDto.getSenha()));
 		}
 
-		if(!Objects.isNull(edicaoDto.getFoto()) && edicaoDto.getFoto().isEmpty()){
+		if(!Objects.isNull(edicaoDto.getFoto()) && !edicaoDto.getFoto().isEmpty()){
 			usuario.setFoto(edicaoDto.getFoto());
 		}
 		usuarioRepository.save(usuario);

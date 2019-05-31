@@ -11,6 +11,7 @@ import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
 import br.edu.ifsul.sapucaia.lp.dominio.dto.LoginRequestDto;
 import br.edu.ifsul.sapucaia.lp.dominio.dto.LoginResponseDto;
 import br.edu.ifsul.sapucaia.lp.security.password.Criptografia;
+import br.edu.ifsul.sapucaia.lp.security.AuthenticationService;
 import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsuarioPorUsernameService;
 
 @Service
@@ -18,6 +19,8 @@ public class LoginService {
 	@Autowired
 	private BuscarUsuarioPorUsernameService buscarUsuario;
 	
+    @Autowired
+    AuthenticationService authenticationService;
 
 	public LoginResponseDto logar(LoginRequestDto loginDto){
 		if(Objects.isNull(loginDto.getUsername()) || loginDto.getUsername().isEmpty()){
@@ -36,7 +39,7 @@ public class LoginService {
 			throw new IllegalArgumentException("Senha incorreta");
 		}
 
-		String token = "token";
+		String token = authenticationService.authenticate(loginDto.getUsername(), usuario.getSenha());
 		return new LoginResponseDto(loginDto.getUsername(), token);
 	}
 }

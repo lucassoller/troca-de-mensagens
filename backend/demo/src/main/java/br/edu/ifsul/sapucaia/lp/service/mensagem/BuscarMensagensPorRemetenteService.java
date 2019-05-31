@@ -25,7 +25,7 @@ public class BuscarMensagensPorRemetenteService {
 		}
 
 		Usuario usuario = buscarUsuario.buscar(username);
-        List<Mensagem> mensagens = mensagemRepository.findByRemetente(usuario);
+        List<Mensagem> mensagens = mensagemRepository.findByRemetenteOrderByDataDeEnvioDesc(usuario);
         if(mensagens.size() == 0){
             throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
         }
