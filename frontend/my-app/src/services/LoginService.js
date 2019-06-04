@@ -12,7 +12,7 @@ export default class LoginService {
 	}
 
 	static login(username, senha) {
-		return axios.post(`${CONFIG.API_URL_BASE}/api/usuario/login`, {
+		return axios.post(`${CONFIG.API_URL_BASE}/public/login`, {
 			username,
 			senha
 		}).then((result) => {
