@@ -19,10 +19,9 @@ import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorIdService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorUsuarioService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorDestinatarioService;
-// import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorPalavrasChave;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorRemetenteService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensRecebidasEEnviadasService;
-import br.edu.ifsul.sapucaia.lp.service.mensagem.ExcluirMensagemService;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensRecebidasOuEnviadasService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.SalvarMensagemService;
 
 @RequestMapping("/mensagem")
@@ -42,9 +41,6 @@ public class MensagemController {
 	private BuscarMensagensPorDestinatarioService buscarMensagensPorDestinatario;
 
 	@Autowired
-	private ExcluirMensagemService excluirMensagemService;
-
-	@Autowired
 	private SalvarMensagemService salvarMensagemService;
 
 	@Autowired
@@ -52,6 +48,9 @@ public class MensagemController {
 
 	@Autowired
 	private BuscarMensagensRecebidasEEnviadasService buscarMensagens;
+
+	@Autowired
+	private BuscarMensagensRecebidasOuEnviadasService buscarMensagensRecebidasOuEnviadas;
 
 	@Autowired
 	private IMensagemRepository mensagemRepository;
@@ -69,30 +68,36 @@ public class MensagemController {
 		return mensagemRepository.findAll();
 	}
 
+	@GetMapping("/buscar/{id}")
+	@ResponseBody
+	public Mensagem buscarPorId(@PathVariable("id") int id) {
+		return buscarMensagemPorId.buscar(id);
+	}
+	// GET
+
 	@GetMapping("/buscar/{username1}/{username2}/{pagina}")
 	@ResponseBody
 	public Page<Mensagem> buscarRecebidasEEnviadas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
 		return buscarMensagens.buscar(username1, username2, "", pagina);
 	}
 
+	@GetMapping("/buscar/recebidas/{username1}/{username2}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarMensagensRecebidas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
+		return buscarMensagensRecebidasOuEnviadas.buscar(username1, username2, "", pagina);
+	}
+
+	@GetMapping("/buscar/enviadas/{username1}/{username2}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarMensagensEnviadas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
+		return buscarMensagensRecebidasOuEnviadas.buscar(username2, username1, "", pagina);
+	}
 
 	@GetMapping("/buscar/usuario/{username}/{pagina}")
 	@ResponseBody
 	public Page<Mensagem> buscarPorUsuario(@PathVariable("username") String username, @PathVariable("pagina") int pagina) {
 		return buscarMensagemPorUsuario.buscar(username, "", pagina);
 	}
-
-	@GetMapping("/buscar/{id}")
-	@ResponseBody
-	public Mensagem buscarPorId(@PathVariable("id") int id) {
-		return buscarMensagemPorId.buscar(id);
-	}
-
-	// @GetMapping("/buscar/palavras/{palavraschave}")
-	// @ResponseBody
-	// public List<Mensagem> buscarPorPalavrasChave(@PathVariable("palavraschave") String palavrasChave) {
-	// 	return buscarMensagensPorPalavrasChave.buscar(palavrasChave);
-	// }
 
 	@GetMapping("/buscar/usuario/remetente/{remetente}/{pagina}")
 	@ResponseBody
@@ -105,9 +110,42 @@ public class MensagemController {
 	public Page<Mensagem> buscarPorDestinatario(@PathVariable("destinatario") String destinatario, @PathVariable("pagina") int pagina){
 		return buscarMensagensPorDestinatario.buscar(destinatario, "", pagina);
 	}
-	
-	@DeleteMapping("/{id}/{username}")
-    public void delete(@PathVariable("id") Integer id, @PathVariable("username") String username) {
-		excluirMensagemService.remover(id, username);
-    }
+
+
+	// GET COM CONTEUDO
+	@GetMapping("/buscar/{username1}/{username2}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarRecebidasEEnviadasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(username1, username2, conteudo, pagina);
+	}
+
+	@GetMapping("/buscar/recebidas/{username1}/{username2}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarMensagensRecebidasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(username1, username2, conteudo, pagina);
+	}
+
+	@GetMapping("/buscar/enviadas/{username1}/{username2}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarMensagensEnviadasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(username2, username1, conteudo, pagina);
+	}
+
+	@GetMapping("/buscar/usuario/{username}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarPorUsuarioComConteudo(@PathVariable("username") String username, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagemPorUsuario.buscar(username, conteudo, pagina);
+	}
+
+	@GetMapping("/buscar/usuario/remetente/{remetente}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarPorRemetenteComConteudo(@PathVariable("remetente") String remetente, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorRemetente.buscar(remetente, conteudo, pagina);
+	}
+
+	@GetMapping("/buscar/usuario/destinatario/{destinatario}/{conteudo}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarPorDestinatarioComConteudo(@PathVariable("destinatario") String destinatario, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorDestinatario.buscar(destinatario, conteudo, pagina);
+	}
 }

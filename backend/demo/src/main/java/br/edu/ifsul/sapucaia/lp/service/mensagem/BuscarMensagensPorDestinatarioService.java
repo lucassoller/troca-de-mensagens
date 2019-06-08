@@ -27,7 +27,7 @@ public class BuscarMensagensPorDestinatarioService {
 		}
 
 		buscarUsuario.buscar(username);
-        Page<Mensagem> mensagens = mensagemRepository.queryByDestinatario(username, "", PageRequest.of(pagina, 10));
+        Page<Mensagem> mensagens = mensagemRepository.queryByDestinatario(username, conteudo, PageRequest.of(pagina, 10));
         if(mensagens.getTotalElements() == 0){
             throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
         }
