@@ -17,13 +17,13 @@ public class SalvarMensagemService {
     @Autowired
     BuscarUsuarioPorUsernameService buscarUsuario;
 
-    public void salvar(MensagemRequestDto mensagemDto){
+    public void salvar(String username, MensagemRequestDto mensagemDto){
 
         if(Objects.isNull(mensagemDto.getConteudo()) || mensagemDto.getConteudo().isEmpty()){
             throw new IllegalArgumentException("O conteúdo da mensagem não pode ficar em branco");
         }
 
-        if(Objects.isNull(mensagemDto.getRemetente()) || mensagemDto.getRemetente().isEmpty()){
+        if(Objects.isNull(username) || username.isEmpty()){
             throw new IllegalArgumentException("O usuário remetente não pode ficar em branco");
         }
 
@@ -31,7 +31,7 @@ public class SalvarMensagemService {
             throw new IllegalArgumentException("O usuário destinatário não pode ficar em branco");
         }
 
-        Usuario remetente = buscarUsuario.buscar(mensagemDto.getRemetente());
+        Usuario remetente = buscarUsuario.buscar(username);
         Usuario destinatario = buscarUsuario.buscar(mensagemDto.getDestinatario());
 
         Mensagem mensagem = new Mensagem(remetente, destinatario, mensagemDto.getConteudo());

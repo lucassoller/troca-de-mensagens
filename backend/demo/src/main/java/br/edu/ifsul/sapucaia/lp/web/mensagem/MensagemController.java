@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
 import br.edu.ifsul.sapucaia.lp.dominio.dto.MensagemRequestDto;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
+import br.edu.ifsul.sapucaia.lp.security.UserPrincipal;
+
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorIdService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorUsuarioService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorDestinatarioService;
@@ -57,8 +60,8 @@ public class MensagemController {
 
 	@PostMapping("/salvar")
 	@ResponseStatus(HttpStatus.CREATED)
-	public void salvar(@RequestBody MensagemRequestDto mensagemDto) {
-		salvarMensagemService.salvar(mensagemDto);
+	public void salvar(@AuthenticationPrincipal UserPrincipal userPrincipal, @RequestBody MensagemRequestDto mensagemDto) {
+		salvarMensagemService.salvar(userPrincipal.getUsername(), mensagemDto);
 	}
 
 	
@@ -75,77 +78,77 @@ public class MensagemController {
 	}
 	// GET
 
-	@GetMapping("/buscar/{username1}/{username2}/{pagina}")
+	@GetMapping("/buscar/{username}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarRecebidasEEnviadas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
-		return buscarMensagens.buscar(username1, username2, "", pagina);
+	public Page<Mensagem> buscarRecebidasEEnviadas(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(userPrincipal.getUsername(), username, "", pagina);
 	}
 
-	@GetMapping("/buscar/recebidas/{username1}/{username2}/{pagina}")
+	@GetMapping("/buscar/recebidas/{username}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarMensagensRecebidas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
-		return buscarMensagensRecebidasOuEnviadas.buscar(username1, username2, "", pagina);
+	public Page<Mensagem> buscarMensagensRecebidas(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("pagina") int pagina) {
+		return buscarMensagensRecebidasOuEnviadas.buscar(userPrincipal.getUsername(), username, "", pagina);
 	}
 
-	@GetMapping("/buscar/enviadas/{username1}/{username2}/{pagina}")
+	@GetMapping("/buscar/enviadas/{username}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarMensagensEnviadas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
-		return buscarMensagensRecebidasOuEnviadas.buscar(username2, username1, "", pagina);
+	public Page<Mensagem> buscarMensagensEnviadas(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("pagina") int pagina) {
+		return buscarMensagensRecebidasOuEnviadas.buscar(username, userPrincipal.getUsername(), "", pagina);
 	}
 
-	@GetMapping("/buscar/usuario/{username}/{pagina}")
+	@GetMapping("/buscar/usuario/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorUsuario(@PathVariable("username") String username, @PathVariable("pagina") int pagina) {
-		return buscarMensagemPorUsuario.buscar(username, "", pagina);
+	public Page<Mensagem> buscarPorUsuario(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("pagina") int pagina) {
+		return buscarMensagemPorUsuario.buscar(userPrincipal.getUsername(), "", pagina);
 	}
 
-	@GetMapping("/buscar/usuario/remetente/{remetente}/{pagina}")
+	@GetMapping("/buscar/usuario/remetente/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorRemetente(@PathVariable("remetente") String remetente, @PathVariable("pagina") int pagina){
-		return buscarMensagensPorRemetente.buscar(remetente, "",pagina);
+	public Page<Mensagem> buscarPorRemetente(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorRemetente.buscar(userPrincipal.getUsername(), "",pagina);
 	}
 
-	@GetMapping("/buscar/usuario/destinatario/{destinatario}/{pagina}")
+	@GetMapping("/buscar/usuario/destinatario/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorDestinatario(@PathVariable("destinatario") String destinatario, @PathVariable("pagina") int pagina){
-		return buscarMensagensPorDestinatario.buscar(destinatario, "", pagina);
+	public Page<Mensagem> buscarPorDestinatario(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorDestinatario.buscar(userPrincipal.getUsername(), "", pagina);
 	}
 
 
 	// GET COM CONTEUDO
-	@GetMapping("/buscar/{username1}/{username2}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/{username}/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarRecebidasEEnviadasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
-		return buscarMensagens.buscar(username1, username2, conteudo, pagina);
+	public Page<Mensagem> buscarRecebidasEEnviadasComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(userPrincipal.getUsername(), username, conteudo, pagina);
 	}
 
-	@GetMapping("/buscar/recebidas/{username1}/{username2}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/recebidas/{username}/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarMensagensRecebidasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
-		return buscarMensagens.buscar(username1, username2, conteudo, pagina);
+	public Page<Mensagem> buscarMensagensRecebidasComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(userPrincipal.getUsername(), username, conteudo, pagina);
 	}
 
-	@GetMapping("/buscar/enviadas/{username1}/{username2}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/enviadas/{username}/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarMensagensEnviadasComConteudo(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
-		return buscarMensagens.buscar(username2, username1, conteudo, pagina);
+	public Page<Mensagem> buscarMensagensEnviadasComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("username") String username, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(username, userPrincipal.getUsername(), conteudo, pagina);
 	}
 
-	@GetMapping("/buscar/usuario/{username}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/usuario/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorUsuarioComConteudo(@PathVariable("username") String username, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
-		return buscarMensagemPorUsuario.buscar(username, conteudo, pagina);
+	public Page<Mensagem> buscarPorUsuarioComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina) {
+		return buscarMensagemPorUsuario.buscar(userPrincipal.getUsername(), conteudo, pagina);
 	}
 
-	@GetMapping("/buscar/usuario/remetente/{remetente}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/usuario/remetente/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorRemetenteComConteudo(@PathVariable("remetente") String remetente, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
-		return buscarMensagensPorRemetente.buscar(remetente, conteudo, pagina);
+	public Page<Mensagem> buscarPorRemetenteComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorRemetente.buscar(userPrincipal.getUsername(), conteudo, pagina);
 	}
 
-	@GetMapping("/buscar/usuario/destinatario/{destinatario}/{conteudo}/{pagina}")
+	@GetMapping("/buscar/usuario/destinatario/{conteudo}/{pagina}")
 	@ResponseBody
-	public Page<Mensagem> buscarPorDestinatarioComConteudo(@PathVariable("destinatario") String destinatario, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
-		return buscarMensagensPorDestinatario.buscar(destinatario, conteudo, pagina);
+	public Page<Mensagem> buscarPorDestinatarioComConteudo(@AuthenticationPrincipal UserPrincipal userPrincipal, @PathVariable("conteudo") String conteudo, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorDestinatario.buscar(userPrincipal.getUsername(), conteudo, pagina);
 	}
 }

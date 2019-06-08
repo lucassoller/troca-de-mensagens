@@ -1,7 +1,6 @@
 package br.edu.ifsul.sapucaia.lp.dominio.dto;
 
 public class MensagemRequestDto {
-	private String remetente;
 	private String conteudo;
 	private String destinatario;
 
@@ -11,14 +10,6 @@ public class MensagemRequestDto {
 
 	public void setConteudo(String conteudo) {
 		this.conteudo = conteudo;
-	}
-
-	public String getRemetente() {
-		return remetente;
-	}
-
-	public void setRemetente(String remetente) {
-		this.remetente = remetente;
 	}
 
 	public String getDestinatario() {
@@ -33,8 +24,7 @@ public class MensagemRequestDto {
 	public MensagemRequestDto() {
 	}
 
-	public MensagemRequestDto(String remetente, String destinatario, String conteudo) {
-		this.remetente = remetente;
+	public MensagemRequestDto(String destinatario, String conteudo) {
 		this.destinatario = destinatario;
 		this.conteudo = conteudo;
 	}
