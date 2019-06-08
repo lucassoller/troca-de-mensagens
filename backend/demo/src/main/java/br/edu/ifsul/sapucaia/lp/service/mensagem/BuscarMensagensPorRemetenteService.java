@@ -4,10 +4,11 @@ import java.util.List;
 import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
-import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
 import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsuarioPorUsernameService;
 
@@ -19,14 +20,15 @@ public class BuscarMensagensPorRemetenteService {
 	@Autowired
 	BuscarUsuarioPorUsernameService buscarUsuario;
 
-	public List<Mensagem> buscar(String username) {
+	public Page<Mensagem> buscar(String username, String conteudo, int pagina) {
 		if (Objects.isNull(username) || username.isEmpty()) {
 			throw new IllegalArgumentException("Usuário não cadastrado");
 		}
 
-		Usuario usuario = buscarUsuario.buscar(username);
-        List<Mensagem> mensagens = mensagemRepository.findByRemetenteOrderByDataDeEnvioDesc(usuario);
-        if(mensagens.size() == 0){
+		buscarUsuario.buscar(username);
+        Page<Mensagem> mensagens = mensagemRepository.queryByRemetente(username, conteudo, PageRequest.of(pagina, 10));
+		
+		if(mensagens.getTotalElements() == 0){
             throw new IllegalArgumentException("Nenhum mensagem foi encontrada");
         }
     	return mensagens;	

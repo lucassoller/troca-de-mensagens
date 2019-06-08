@@ -2,6 +2,7 @@ package br.edu.ifsul.sapucaia.lp.web.mensagem;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,9 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
 import br.edu.ifsul.sapucaia.lp.dominio.dto.MensagemRequestDto;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorIdService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagemPorUsuarioService;
-import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorPalavrasChave;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorDestinatarioService;
+// import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorPalavrasChave;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensPorRemetenteService;
+import br.edu.ifsul.sapucaia.lp.service.mensagem.BuscarMensagensRecebidasEEnviadasService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.ExcluirMensagemService;
 import br.edu.ifsul.sapucaia.lp.service.mensagem.SalvarMensagemService;
 
@@ -28,17 +32,26 @@ public class MensagemController {
 	@Autowired
 	private BuscarMensagemPorUsuarioService buscarMensagemPorUsuario;
 
-	@Autowired 
-	private BuscarMensagensPorPalavrasChave buscarMensagensPorPalavrasChave;
+	// @Autowired 
+	// private BuscarMensagensPorPalavrasChave buscarMensagensPorPalavrasChave;
 
 	@Autowired
 	private BuscarMensagensPorRemetenteService buscarMensagensPorRemetente;
+
+	@Autowired
+	private BuscarMensagensPorDestinatarioService buscarMensagensPorDestinatario;
 
 	@Autowired
 	private ExcluirMensagemService excluirMensagemService;
 
 	@Autowired
 	private SalvarMensagemService salvarMensagemService;
+
+	@Autowired
+	private BuscarMensagemPorIdService buscarMensagemPorId;
+
+	@Autowired
+	private BuscarMensagensRecebidasEEnviadasService buscarMensagens;
 
 	@Autowired
 	private IMensagemRepository mensagemRepository;
@@ -56,22 +69,41 @@ public class MensagemController {
 		return mensagemRepository.findAll();
 	}
 
-	@GetMapping("/buscar/usuario/{username}")
+	@GetMapping("/buscar/{username1}/{username2}/{pagina}")
 	@ResponseBody
-	public List<Mensagem> buscarPorUsuario(@PathVariable("username") String username) {
-		return buscarMensagemPorUsuario.buscar(username);
+	public Page<Mensagem> buscarRecebidasEEnviadas(@PathVariable("username1") String username1, @PathVariable("username2") String username2, @PathVariable("pagina") int pagina) {
+		return buscarMensagens.buscar(username1, username2, "", pagina);
 	}
 
-	@GetMapping("/buscar/palavras/{palavraschave}")
+
+	@GetMapping("/buscar/usuario/{username}/{pagina}")
 	@ResponseBody
-	public List<Mensagem> buscarPorPalavrasChave(@PathVariable("palavraschave") String palavrasChave) {
-		return buscarMensagensPorPalavrasChave.buscar(palavrasChave);
+	public Page<Mensagem> buscarPorUsuario(@PathVariable("username") String username, @PathVariable("pagina") int pagina) {
+		return buscarMensagemPorUsuario.buscar(username, "", pagina);
 	}
 
-	@GetMapping("/buscar/usuario/remetente/{remetente}")
+	@GetMapping("/buscar/{id}")
 	@ResponseBody
-	public List<Mensagem> buscarPorRemetente(@PathVariable("remetente") String remetente){
-		return buscarMensagensPorRemetente.buscar(remetente);
+	public Mensagem buscarPorId(@PathVariable("id") int id) {
+		return buscarMensagemPorId.buscar(id);
+	}
+
+	// @GetMapping("/buscar/palavras/{palavraschave}")
+	// @ResponseBody
+	// public List<Mensagem> buscarPorPalavrasChave(@PathVariable("palavraschave") String palavrasChave) {
+	// 	return buscarMensagensPorPalavrasChave.buscar(palavrasChave);
+	// }
+
+	@GetMapping("/buscar/usuario/remetente/{remetente}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarPorRemetente(@PathVariable("remetente") String remetente, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorRemetente.buscar(remetente, "",pagina);
+	}
+
+	@GetMapping("/buscar/usuario/destinatario/{destinatario}/{pagina}")
+	@ResponseBody
+	public Page<Mensagem> buscarPorDestinatario(@PathVariable("destinatario") String destinatario, @PathVariable("pagina") int pagina){
+		return buscarMensagensPorDestinatario.buscar(destinatario, "", pagina);
 	}
 	
 	@DeleteMapping("/{id}/{username}")
