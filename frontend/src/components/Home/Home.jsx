@@ -96,7 +96,7 @@ export default class Home extends React.Component {
         if( this.state.selectedContent === Selected.PESQUISARSUITES){
             return <Redirect to='/pesquisar/suites' />
         }
-        if(!localStorage.getItem('USER_TYPE'))
+        if(!localStorage.getItem('USER_NAME'))
         {
             return <Redirect to='/' />
         }

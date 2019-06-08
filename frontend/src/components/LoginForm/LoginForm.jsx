@@ -61,7 +61,7 @@ export default class LoginForm extends React.Component {
                 this.setSelectedContent(SELECTED_CONTENTS.HOME)
             }).catch((err) => {
                 this.setState({
-                    error: err.response.data
+                    error: err.response.data.message
                 })
             })
     }

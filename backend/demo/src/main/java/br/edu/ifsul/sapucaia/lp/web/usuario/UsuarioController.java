@@ -6,6 +6,7 @@ import br.edu.ifsul.sapucaia.lp.repository.IUsuarioRepository;
 import br.edu.ifsul.sapucaia.lp.security.UserPrincipal;
 import br.edu.ifsul.sapucaia.lp.service.usuario.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,9 @@ public class UsuarioController {
 
     @Autowired
     private BuscarUsuariosPorNomeDeUsuarioService buscarUsuariosPorNomeDeUsuario;
+
+    @Autowired
+    private Buscar3PrimeirosUsuariosPorNomeDeUsuarioService buscar3Primeiros;
 
     @Autowired
     private EditarUsuarioService editarUsuario;
@@ -32,9 +36,14 @@ public class UsuarioController {
         return usuarioRepository.findAll();
     }
 
-    @GetMapping("/buscar/todos/{username}")
-    public List<Usuario> buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
-        return buscarUsuariosPorNomeDeUsuario.buscar(username);
+    @GetMapping("/buscar/todos/{username}/{pagina}")
+    public Page<Usuario> buscarUsuariosPorNomeDeUsuario(@PathVariable("username") String username, @PathVariable("pagina") int pagina){
+        return buscarUsuariosPorNomeDeUsuario.buscar(username, pagina);
+    }
+
+    @GetMapping("/buscar/primeiros/{username}")
+    public List<Usuario> buscar3PrimeirosUsuariosPorNomeDeUsuario(@PathVariable("username") String username){
+        return buscar3Primeiros.buscar(username);
     }
 
     @PutMapping

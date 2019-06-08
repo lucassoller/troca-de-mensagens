@@ -65,7 +65,7 @@ export default class RegisterForm extends React.Component {
                 this.success()
             }).catch((err) => {
                 this.setState({
-                    error: err.response.data.error
+                    error: err.response.data.message
                 })
             })
     }
@@ -96,7 +96,7 @@ export default class RegisterForm extends React.Component {
                         {this.renderError()}
                         <Input
                             label="Usuário"
-                            value={this.state.email}
+                            value={this.state.username}
                             name="username"
                             placeholder="Digite o nome de usuário"
                             handdleChange={this.handdleChange}
@@ -114,7 +114,7 @@ export default class RegisterForm extends React.Component {
                         <Input
                             label="Confirmar senha"
                             value={this.state.confirmarSenha}
-                            name="senha"
+                            name="confirmarSenha"
                             placeholder="Confirme sua senha"
                             handdleChange={this.handdleChange}
                             type="password"
