@@ -26,6 +26,9 @@ public class SalvarUsuarioService {
 		if (Objects.isNull(registroDto.getUsername()) || registroDto.getUsername().isEmpty()) {
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}
+		if(registroDto.getUsername().contains(";")){
+			throw new IllegalArgumentException("O nome de usuário não pode conter este tipo de caractere");
+		}
 		if (Objects.isNull(registroDto.getSenha()) || registroDto.getSenha().isEmpty()) {
 			throw new IllegalArgumentException("A senha não pode estar em branco");
 		}

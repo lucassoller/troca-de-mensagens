@@ -31,10 +31,13 @@ public class SalvarMensagemService {
             throw new IllegalArgumentException("O usuário destinatário não pode ficar em branco");
         }
 
-        Usuario remetente = buscarUsuario.buscar(username);
-        Usuario destinatario = buscarUsuario.buscar(mensagemDto.getDestinatario());
+        String[]destinatarios = mensagemDto.getDestinatario().split(";");
 
-        Mensagem mensagem = new Mensagem(remetente, destinatario, mensagemDto.getConteudo());
-        mensagemRepository.save(mensagem);
+        Usuario remetente = buscarUsuario.buscar(username);
+        for(String d : destinatarios){
+            Usuario destinatario = buscarUsuario.buscar(d);
+            Mensagem mensagem = new Mensagem(remetente, destinatario, mensagemDto.getConteudo());
+            mensagemRepository.save(mensagem);
+        }
     }
 }
