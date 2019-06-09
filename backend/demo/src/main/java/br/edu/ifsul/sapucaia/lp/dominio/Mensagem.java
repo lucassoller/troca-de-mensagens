@@ -24,9 +24,6 @@ public class Mensagem {
 	private Usuario destinatario;
 	private Date dataDeEnvio;
 	private String conteudo;
-	private boolean mostrarParaRemetente;
-	private boolean mostrarParaDestinatario;
-    
 
 	public Integer getId() {
 		return id;
@@ -66,16 +63,10 @@ public class Mensagem {
 		this.destinatario = destinatario;
 		this.conteudo = conteudo;
 		this.dataDeEnvio =  new Date();
-		this.mostrarParaRemetente = true;
-		this.mostrarParaDestinatario = true;
 	}
 
 	public Mensagem() {
 		super();
-	}
-
-	public Mensagem(Object id2, Usuario remetente2, Usuario destinatario2, java.security.Timestamp dataDeEnvio2,
-			String conteudo2) {
 	}
 
 	public Date getDataDeEnvio() {
@@ -84,21 +75,5 @@ public class Mensagem {
 
 	public void setDataDeEnvio(Date dataDeEnvio) {
 		this.dataDeEnvio = dataDeEnvio;
-	}
-
-	public boolean isMostrarParaRemetente() {
-		return mostrarParaRemetente;
-	}
-
-	public void setMostrarParaRemetente(boolean mostrarParaRemetente) {
-		this.mostrarParaRemetente = mostrarParaRemetente;
-	}
-
-	public boolean isMostrarParaDestinatario() {
-		return mostrarParaDestinatario;
-	}
-
-	public void setMostrarParaDestinatario(boolean mostrarParaDestinatario) {
-		this.mostrarParaDestinatario = mostrarParaDestinatario;
 	}
 }

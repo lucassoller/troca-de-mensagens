@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class UserPrincipal implements UserDetails {
 
+    private static final long serialVersionUID = 1L;
     private static final String DEFAULT_ROLE = "ROLE_USER";
 
     private String usuario;

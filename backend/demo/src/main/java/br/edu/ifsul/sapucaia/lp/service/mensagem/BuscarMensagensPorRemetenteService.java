@@ -1,13 +1,10 @@
 package br.edu.ifsul.sapucaia.lp.service.mensagem;
 
-import java.util.List;
 import java.util.Objects;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
 import br.edu.ifsul.sapucaia.lp.repository.IMensagemRepository;
 import br.edu.ifsul.sapucaia.lp.service.usuario.BuscarUsuarioPorUsernameService;

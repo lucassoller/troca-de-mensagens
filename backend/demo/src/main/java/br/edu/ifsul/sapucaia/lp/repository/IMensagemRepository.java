@@ -1,11 +1,7 @@
 package br.edu.ifsul.sapucaia.lp.repository;
 
 import br.edu.ifsul.sapucaia.lp.dominio.Mensagem;
-import br.edu.ifsul.sapucaia.lp.dominio.Usuario;
-
-import java.util.List;
 import java.util.Optional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
