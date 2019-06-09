@@ -26,6 +26,10 @@ export default class LoginService {
 		return localStorage.getItem(LOGGED_USER)
 	}
 
+	static getUserName(){
+		return localStorage.getItem(USER_NAME)
+	}
+
 	static logout() {
 		localStorage.removeItem(LOGGED_USER);
 		localStorage.removeItem(USER_NAME);

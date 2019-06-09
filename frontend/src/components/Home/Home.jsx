@@ -4,6 +4,7 @@ import '../../global.css'
 import {Redirect} from 'react-router-dom'
 import Selected from '../../SelectedContents'
 import LoginService from '../../Services/LoginService'
+import MostrarTodasMensagens from '../Telas/Mensagem/MostrarTodasMensagens'
 
 export default class Home extends React.Component {
     constructor() {
@@ -61,15 +62,15 @@ export default class Home extends React.Component {
         this.setSelectedContent(Selected.PESQUISARSUITES)
     }
 
-    renderAdmin() {
-        if(localStorage.getItem('USER_TYPE') === 'Admin'){
-            return <div>
-            <h3><span className="Home--link" onClick={this.onClickLinkCadastrarSuite}>Cadastrar Suíte</span></h3>
-            <h3><span className="Home--link" onClick={this.onClickLinkCadastrarOpcional}>Cadastrar Opcional</span></h3>
-            <h3><span className="Home--link" onClick={this.onClickLinkListarOpcionais}>Listar Opcionais</span></h3>
-            <h3><span className="Home--link" onClick={this.onClickLinkListarSuites}>Listar Suítes</span></h3></div>
-        }
-    }
+    // renderAdmin() {
+    //     if(localStorage.getItem('USER_TYPE') === 'Admin'){
+    //         return <div>
+    //         <h3><span className="Home--link" onClick={this.onClickLinkCadastrarSuite}>Cadastrar Suíte</span></h3>
+    //         <h3><span className="Home--link" onClick={this.onClickLinkCadastrarOpcional}>Cadastrar Opcional</span></h3>
+    //         <h3><span className="Home--link" onClick={this.onClickLinkListarOpcionais}>Listar Opcionais</span></h3>
+    //         <h3><span className="Home--link" onClick={this.onClickLinkListarSuites}>Listar Suítes</span></h3></div>
+    //     }
+    // }
 
     render() {
         if( this.state.selectedContent === Selected.SUITE){
@@ -103,12 +104,14 @@ export default class Home extends React.Component {
         return (
             <div className="Home">
                 <div className="navBar">
-                    <h3><span className="Home--link" onClick={this.onClickLinkMinhasReservas}>Minhas Reservas</span></h3>
-                    <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Reservar Suítes</span></h3>
-                    {this.renderAdmin()}
+                    <h3><span className="Home--link" onClick={this.onClickLinkMinhasReservas}>Caixa de Entrada</span></h3>
+                    <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Enviadas</span></h3>
+                    <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Recebidas</span></h3>
                     <h3><span className="Home--link" onClick={this.onClickLinkLogout}>Logout</span></h3>
                 </div>
-                <div className="Home--content"></div>
+                <div className="Home--content">
+                    <MostrarTodasMensagens />
+                </div>
             </div>
         )
     }

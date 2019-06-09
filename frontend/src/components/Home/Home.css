@@ -12,11 +12,11 @@
 
 .Home{
     display: flex;
+    background: rgb(243, 247, 247);
 }
 
 .Home--content{
-    height: 100vh;
-    background:url( '../../hotel.jpg') no-repeat center center;
+    /* height: 100vh; */
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;

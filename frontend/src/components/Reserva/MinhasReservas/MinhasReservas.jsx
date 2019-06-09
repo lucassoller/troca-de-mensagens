@@ -42,7 +42,7 @@ export default class MinhasReservas extends React.Component {
         })
     }
 
-    onCloseModalSelectedReservaToDelete() {
+    onCloseModalSelectedReservaToDelete(){
         this.setState({
             selectedReservaToDelete: {},
             suite: {}

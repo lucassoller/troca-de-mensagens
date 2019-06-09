@@ -86,12 +86,6 @@ export default class MensagemService {
         })
     }
 
-
-
-
-
-
-
     static buscarRecebidasEEnviadasComConteudo(username, conteudo, pagina) {
         return axios.get(`${CONFIG.API_URL_BASE}/mensagem/buscar/${username}/${conteudo}/${pagina}`,
         {
