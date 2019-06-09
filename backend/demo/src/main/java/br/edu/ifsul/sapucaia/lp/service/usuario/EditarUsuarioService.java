@@ -17,11 +17,11 @@ public class EditarUsuarioService{
 	@Autowired
 	BuscarUsuarioPorUsernameService buscarUsuario;
 
-	public void editar(EdicaoRequestDto edicaoDto){
-		if(Objects.isNull(edicaoDto.getUsername()) || edicaoDto.getUsername().isEmpty()){
+	public void editar(String username, EdicaoRequestDto edicaoDto){
+		if(Objects.isNull(username) || username.isEmpty()){
 			throw new IllegalArgumentException("O nome de usuário não pode estar em branco");
 		}
-		Usuario usuario = buscarUsuario.buscar(edicaoDto.getUsername());
+		Usuario usuario = buscarUsuario.buscar(username);
 
 		if(!Objects.isNull(edicaoDto.getSenha()) && !edicaoDto.getSenha().isEmpty()){
 			if(Objects.isNull(edicaoDto.getConfirmarSenha()) || edicaoDto.getConfirmarSenha().isEmpty()){

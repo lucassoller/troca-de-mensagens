@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import br.edu.ifsul.sapucaia.lp.security.UserPrincipal;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 @RequestMapping("/usuario")
 @RestController
@@ -43,8 +45,8 @@ public class UsuarioController {
 
     @PutMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void editar(@RequestBody EdicaoRequestDto edicaoDto){
-        editarUsuario.editar(edicaoDto);
+    public void editar(@AuthenticationPrincipal UserPrincipal userPrincipal, @RequestBody EdicaoRequestDto edicaoDto){
+        editarUsuario.editar(userPrincipal.getUsername(), edicaoDto);
     }
 }    
 

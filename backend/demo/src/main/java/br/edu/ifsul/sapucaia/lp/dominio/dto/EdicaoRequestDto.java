@@ -1,7 +1,6 @@
 package br.edu.ifsul.sapucaia.lp.dominio.dto;
 
 public class EdicaoRequestDto {
-    private String username;
     private String foto;
     private String senha;
     private String confirmarSenha;
@@ -10,8 +9,7 @@ public class EdicaoRequestDto {
 
     }
 
-    public EdicaoRequestDto(String username, String foto, String senha, String confirmarSenha) {
-        this.username = username;
+    public EdicaoRequestDto(String foto, String senha, String confirmarSenha) {
         this.foto = foto;
         this.senha = senha;
         this.confirmarSenha = confirmarSenha;
@@ -40,13 +38,4 @@ public class EdicaoRequestDto {
     public void setFoto(String foto) {
         this.foto = foto;
     }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
 }
