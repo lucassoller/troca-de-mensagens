@@ -10,14 +10,23 @@ public class Usuario {
     @Column(unique = true)
     private String username;
 
+    private String nome;
+
     @JsonIgnore
     @Column(nullable = false)
     private String senha;
-    private String foto;
 
     @JsonIgnore
     public Optional<String> getRole() {
         return Optional.of("Usuario normal");
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public String getUsername() {
@@ -36,20 +45,12 @@ public class Usuario {
         this.senha = senha;
     }
 
-    public String getFoto() {
-        return foto;
-    }
-
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
-
     public Usuario() {
     }
 
-    public Usuario (String username, String senha, String foto){
+    public Usuario(String username, String nome,  String senha) {
         this.username = username;
+        this.nome = nome;
         this.senha = senha;
-        this.foto = foto;
     }
 }

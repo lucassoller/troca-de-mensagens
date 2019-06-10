@@ -13,23 +13,22 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class UserPrincipal implements UserDetails {
 
-    private static final long serialVersionUID = 1L;
     private static final String DEFAULT_ROLE = "ROLE_USER";
 
     private String usuario;
     @JsonIgnore
     private String senha;
-    private String foto;
+    // private String foto;
 
     private Collection<? extends GrantedAuthority> authorities;
 
-    public String getFoto() {
-        return foto;
-    }
+    // public String getFoto() {
+    //     return foto;
+    // }
 
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
+    // public void setFoto(String foto) {
+    //     this.foto = foto;
+    // }
 
     public String getUsuario() {
         return usuario;
@@ -47,11 +46,12 @@ public class UserPrincipal implements UserDetails {
         this.senha = senha;
     }
 
-    public UserPrincipal(String usuario, String senha, String foto,
+    public UserPrincipal(String usuario, String senha, 
+    // String foto,
             Collection<? extends GrantedAuthority> authorities) {
         this.usuario = usuario;
         this.senha = senha;
-        this.foto = foto;
+        // this.foto = foto;
         this.authorities = authorities;
     }
 
@@ -63,7 +63,7 @@ public class UserPrincipal implements UserDetails {
         return new UserPrincipal(
             usuario.getUsername(),
             usuario.getSenha(),
-            usuario.getFoto(),
+            // usuario.getFoto(),
             authorities
         );
     }

@@ -3,9 +3,9 @@ package br.edu.ifsul.sapucaia.lp.dominio.dto;
 public class RegistroRequestDto {
 
     private String username;
+    private String nome;
     private String senha;
     private String confirmarSenha;
-    private String foto;
 
     public String getUsername() {
         return username;
@@ -13,6 +13,14 @@ public class RegistroRequestDto {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public String getSenha() {
@@ -23,22 +31,14 @@ public class RegistroRequestDto {
         this.senha = senha;
     }
 
-    public String getFoto() {
-        return foto;
-    }
-
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
-
     public RegistroRequestDto() {
     }
 
-    public RegistroRequestDto (String username, String senha, String confirmarSenha, String foto){
+    public RegistroRequestDto (String username, String nome, String senha, String confirmarSenha){
         this.username = username;
+        this.nome = nome;
         this.senha = senha;
         this.confirmarSenha = confirmarSenha;
-        this.foto = foto;
     }
 
     public String getConfirmarSenha() {

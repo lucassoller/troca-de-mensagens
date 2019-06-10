@@ -35,8 +35,8 @@ public class EditarUsuarioService{
 			usuario.setSenha(criptografia.criptografarSenha(edicaoDto.getSenha()));
 		}
 
-		if(!Objects.isNull(edicaoDto.getFoto()) && !edicaoDto.getFoto().isEmpty()){
-			usuario.setFoto(edicaoDto.getFoto());
+		if(!Objects.isNull(edicaoDto.getNome()) && !edicaoDto.getNome().isEmpty()){
+			usuario.setNome(edicaoDto.getNome());
 		}
 		usuarioRepository.save(usuario);
 	}

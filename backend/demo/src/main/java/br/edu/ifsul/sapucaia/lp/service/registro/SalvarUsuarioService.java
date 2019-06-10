@@ -29,6 +29,9 @@ public class SalvarUsuarioService {
 		if(registroDto.getUsername().contains(";")){
 			throw new IllegalArgumentException("O nome de usuário não pode conter este tipo de caractere");
 		}
+		if (Objects.isNull(registroDto.getNome()) || registroDto.getNome().isEmpty()) {
+			throw new IllegalArgumentException("O nome não pode estar em branco");
+		}
 		if (Objects.isNull(registroDto.getSenha()) || registroDto.getSenha().isEmpty()) {
 			throw new IllegalArgumentException("A senha não pode estar em branco");
 		}
@@ -41,7 +44,7 @@ public class SalvarUsuarioService {
 		
 		buscarUsernameUsadoService.buscar(registroDto.getUsername());
 
-		Usuario usuario = new Usuario(registroDto.getUsername(), registroDto.getSenha(), registroDto.getFoto());
+		Usuario usuario = new Usuario(registroDto.getUsername(), registroDto.getNome(), registroDto.getSenha());
 		
 		Criptografia criptografia = new Criptografia();
 		usuario.setSenha(criptografia.criptografarSenha(usuario.getSenha()));

@@ -1,7 +1,9 @@
 package br.edu.ifsul.sapucaia.lp.security;
 
+import static java.lang.Long.parseLong;
 import static java.util.Optional.empty;
 import static java.util.Optional.ofNullable;
+
 import java.util.Date;
 import java.util.Optional;
 import io.jsonwebtoken.Claims;
