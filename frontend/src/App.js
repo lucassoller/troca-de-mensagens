@@ -14,6 +14,7 @@ import { Switch, Route, Redirect} from 'react-router-dom'
 import SuitePesquisa from './components/Suite/SuitesPesquisa/SuitesPesquisa'
 import MinhasReservas from './components/Reserva/MinhasReservas/MinhasReservas'
 import './App.css';
+import MostrarTodasMensagensDoUsuario from './components/Telas/Mensagem/MostrarTodasMensagensDoUsuario';
 
 class App extends Component {
   render() {
@@ -31,6 +32,7 @@ class App extends Component {
             <Route path="/suite/editar/:id" component={SuiteEdicao} />
             <Route path="/reserva" component={Reserva} />
             <Route path="/registro" component={RegisterForm} />
+            <Route path="/mensagem/usuario/:username" component={MostrarTodasMensagensDoUsuario} />
             <Route path="/pesquisar/suites" component={SuitePesquisa} />
             <Route path="/listar/reservas" component={MinhasReservas} />
             <Redirect to="/404"/>

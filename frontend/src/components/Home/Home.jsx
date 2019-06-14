@@ -62,16 +62,6 @@ export default class Home extends React.Component {
         this.setSelectedContent(Selected.PESQUISARSUITES)
     }
 
-    // renderAdmin() {
-    //     if(localStorage.getItem('USER_TYPE') === 'Admin'){
-    //         return <div>
-    //         <h3><span className="Home--link" onClick={this.onClickLinkCadastrarSuite}>Cadastrar Suíte</span></h3>
-    //         <h3><span className="Home--link" onClick={this.onClickLinkCadastrarOpcional}>Cadastrar Opcional</span></h3>
-    //         <h3><span className="Home--link" onClick={this.onClickLinkListarOpcionais}>Listar Opcionais</span></h3>
-    //         <h3><span className="Home--link" onClick={this.onClickLinkListarSuites}>Listar Suítes</span></h3></div>
-    //     }
-    // }
-
     render() {
         if( this.state.selectedContent === Selected.SUITE){
             return <Redirect to='/suiteCadastro' />

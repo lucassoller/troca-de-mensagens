@@ -1,22 +1,31 @@
 import React from 'react'
 import Button from '../../generic/Button/Button'
-import '../../Reserva/MinhasReservasCard/MinhasReservasCard'
+import './MensagemCard.css'
 import FormatarData from '../../../FormatarData'
 export default class MensagemCardCard extends React.Component{
 
+    renderConteudo(){
+        if(this.props.conteudo.length >= 112){
+            return this.props.conteudo.substring(0,109)+"...";
+        }else{
+            return this.props.conteudo;
+        }
+    }
+
     render() {
         return (
-            <div className="MinhaReserva">
-                <div className="MinhaReservaCard">
+            <div className="MinhaMensagem">
+                <div className="MinhaMensagemCard">
                     <div className="foto">
                         <h2>{this.props.usuario.substring(0,1)}</h2>
                     </div>
                     <div className="content">
                         <div className="header">
-                            <div className="usuario">{this.props.usuario}</div>
+                            <div className="nome" onClick={this.props.onClickMostrarUsuario} >{this.props.nome}</div>
                             <div className="data">{FormatarData.formatar(this.props.dataDeEnvio)}</div>
                         </div>
-                        <div className="conteudo">{this.props.conteudo}</div>
+                        <div className="usuario">@{this.props.usuario}</div>
+                        <div className="conteudo">{this.renderConteudo()}</div>
                     </div>        
                 </div>
             </div>)
