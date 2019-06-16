@@ -15,6 +15,7 @@ import SuitePesquisa from './components/Suite/SuitesPesquisa/SuitesPesquisa'
 import MinhasReservas from './components/Reserva/MinhasReservas/MinhasReservas'
 import './App.css';
 import MostrarTodasMensagensDoUsuario from './components/Telas/Mensagem/MostrarTodasMensagensDoUsuario';
+import MostrarTodasMensagens from './components/Telas/Mensagem/MostrarTodasMensagens';
 
 class App extends Component {
   render() {
@@ -23,7 +24,7 @@ class App extends Component {
         <Switch>
             <Route path="/404" component={NotFound} />
             <Route path="/" exact component={LoginForm} />
-            <Route path="/home" component={Home} />    
+            <Route path="/home" component={MostrarTodasMensagens} />    
             <Route path="/opcionalCadastro" component={OpcionalCadastro} />
             <Route path="/listar/opcionais" component={Opcionais} />
             <Route path="/listar/suites" component={Suites} />

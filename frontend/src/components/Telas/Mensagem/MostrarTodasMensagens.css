@@ -1,5 +1,104 @@
 .mensagens{
     margin-top: 100px;
     margin-left: 280px;
-    padding-bottom: 100px;
+}
+
+.Home--header{
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    position: fixed;
+    height: 50px;
+    z-index: 1;
+    background: #313131;
+    color: white;
+    border-bottom: 1px solid #5f5e5e;
+}
+
+.sair{
+    font-size: 16pt;
+    margin-top: 4px;
+    width: 10px;
+    margin-right: 50px;
+}
+
+.barra{
+    margin-right: 15px;
+}
+.Home--username{
+    width: 200px;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 18pt;
+    margin-right: 15px;
+}
+.pagina{
+    color: white;
+    width: 500px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;  
+}
+.page{
+    margin-top: 50px;
+    margin-right: -280px;
+    height: 50px;
+    display: flex;
+    justify-content: flex-end;
+    background: #313131;
+    position: fixed;
+    width: 100%;
+}
+.navBar{
+    margin-top: 50px;
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    background: #313131;
+    z-index: 1;
+    border-right: 1px solid #5f5e5e;
+}
+
+.Home--link{
+    color:#000000;
+    cursor: pointer;
+}
+
+.Home{
+    display: flex;
+    background: rgb(243, 247, 247);
+}
+
+.Home--content{
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.anterior{
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 4px;
+    -webkit-transform: rotate(180deg);
+}
+
+.desativado{
+    color: rgb(131, 130, 130);
+}
+
+.ativado{
+    cursor: pointer;
+}
+
+.botoes{
+    font-size: 20pt;
+    display: flex;
+    flex-direction: row;
+    margin-right: 25px;
 }

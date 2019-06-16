@@ -20,12 +20,17 @@ export default class MostrarTodasMensagens extends React.Component {
             selectedContent: Selected.MINHASRESERVAS,
             mensagens: [],
             ultimaPagina: false,
-            paginaAtual:0,
-            username: null
+            primeiraPagina: false,
+            paginaAtual:-1,
+            username: null,
+            numeroMensagens: 0,
+            numeroAtual: 0
         }
 
         this.onClickLinkHome = this.onClickLinkHome.bind(this)
         this.onClickMostrarUsuario = this.onClickMostrarUsuario.bind(this)
+        this.onClickAnterior = this.onClickAnterior.bind(this)
+        this.onClickProximo = this.onClickProximo.bind(this)
     }
 
     setSelectedContent(content) {
@@ -39,11 +44,40 @@ export default class MostrarTodasMensagens extends React.Component {
     }
 
     loadMensagens(){
-        MensagemService.buscarTodasMensagensDoUsuario(this.state.paginaAtual)
+        MensagemService.buscarTodasMensagensDoUsuario(this.state.paginaAtual+1)
         .then(resp =>{
             this.setState({
                 mensagens: resp.data.content,
-                ultimaPagina: resp.data.last
+                ultimaPagina: resp.data.last,
+                primeiraPagina: resp.data.first,
+                numeroMensagens: resp.data.totalElements,
+                numeroAtual: this.state.numeroAtual + resp.data.numberOfElements,
+                paginaAtual: this.state.paginaAtual + 1
+            })
+        })
+        .catch(err =>{
+            console.log(err.data)
+        })
+    }
+
+    loadMensagensAnteriores(){
+        MensagemService.buscarTodasMensagensDoUsuario(this.state.paginaAtual-1)
+        .then(resp =>{
+            if(this.state.ultimaPagina){
+                this.setState({
+                    numeroAtual : this.state.numeroAtual - (resp.data.totalElements % 10)
+                })
+            }else{
+                this.setState({
+                    numeroAtual: this.state.numeroAtual - resp.data.numberOfElements,
+                })
+            }
+            this.setState({
+                mensagens: resp.data.content,
+                ultimaPagina: resp.data.last,
+                primeiraPagina: resp.data.first,
+                numeroMensagens: resp.data.totalElements,
+                paginaAtual : this.state.paginaAtual - 1,
             })
         })
         .catch(err =>{
@@ -75,6 +109,30 @@ export default class MostrarTodasMensagens extends React.Component {
         })
     }
 
+    onClickAnterior(){
+        this.loadMensagensAnteriores()
+    }
+
+    onClickProximo(){     
+        this.loadMensagens()
+    }
+
+    renderBotaoAnterior(){
+        if(this.state.primeiraPagina){
+            return <span className="anterior desativado">></span>        
+        }else{
+            return <span className="anterior ativado" onClick={this.onClickAnterior}>></span>        
+        }
+    }
+
+    renderBotaoProximo(){
+        if(this.state.ultimaPagina){
+            return <span className="proximo desativado">></span>
+        }else{
+            return <span className="proximo ativado" onClick={this.onClickProximo}>></span>        
+        }
+    }
+
 
     renderMensagens(){
         const mensagens = this.state.mensagens.map((mensagem) => {
@@ -102,9 +160,36 @@ export default class MostrarTodasMensagens extends React.Component {
         {
             return <Redirect to ={'/mensagem/usuario/' + `${this.state.username}`} />
         }
-        return <div className="oi">
-            {this.renderMensagens()}
-
+        return <div className="Home">
+        <div className="navBar">
+            <h3><span className="Home--link" onClick={this.onClickLinkMinhasReservas}>Caixa de Entrada</span></h3>
+            <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Enviadas</span></h3>
+            <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Recebidas</span></h3>
+            <h3><span className="Home--link" onClick={this.onClickLinkLogout}>Logout</span></h3>
         </div>
+        <div className="Home--content">
+            <div className="Home--header">
+                <div className="Home--username">
+                    {LoginService.getUserName()}                   
+                </div>
+                <div className="barra">|</div>
+                <div className="sair">
+                    Sair
+                </div>
+            </div>
+            <div className="page">
+                <div className="pagina">
+                    {this.state.numeroAtual-9} - {this.state.numeroAtual} de {this.state.numeroMensagens} mensagens
+                <div className="botoes">
+                    {this.renderBotaoAnterior()}
+                    {this.renderBotaoProximo()}
+                </div>  
+            </div>               
+            </div>
+                {this.renderMensagens()}
+            
+        </div>
+    </div>
+        
     }
 }

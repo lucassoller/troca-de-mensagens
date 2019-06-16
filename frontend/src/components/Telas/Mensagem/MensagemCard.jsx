@@ -19,8 +19,8 @@ export default class MensagemCardCard extends React.Component{
                     <div className="foto">
                         <h2>{this.props.usuario.substring(0,1)}</h2>
                     </div>
-                    <div className="content">
-                        <div className="header">
+                    <div className="MinhaMensagem--content">
+                        <div className="MinhaMensagem--header">
                             <div className="nome" onClick={this.props.onClickMostrarUsuario} >{this.props.nome}</div>
                             <div className="data">{FormatarData.formatar(this.props.dataDeEnvio)}</div>
                         </div>
