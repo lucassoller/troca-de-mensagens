@@ -46,6 +46,8 @@ export default class MostrarTodasMensagens extends React.Component {
         this.onClickLinkEscrever = this.onClickLinkEscrever.bind(this)
         this.onClickPesquisarUsuarios = this.onClickPesquisarUsuarios.bind(this)
         this.onClickPesquisarMensagens = this.onClickPesquisarMensagens.bind(this)
+        this.onClickLinkEnviadas = this.onClickLinkEnviadas.bind(this)
+        this.onClickLinkTodasMensagens = this.onClickLinkTodasMensagens.bind(this)
     }
 
     setSelectedContent(content) {
@@ -123,23 +125,6 @@ export default class MostrarTodasMensagens extends React.Component {
         })
     }
 
-
-    onClickLinkHome(){
-        this.setSelectedContent(Selected.HOME)
-    }
-
-    onClickPesquisarUsuarios(){
-        this.setState({
-            selectedContent: Selected.PESQUISARUSUARIOS
-        })
-    }
-
-    onClickPesquisarMensagens(){
-        this.setState({
-            selectedContent: Selected.PESQUISARMENSAGENS
-        })
-    }
-
     renderErrorModal(){
         return this.state.errorModal ? <Alert text={this.state.errorModal} alertType="danger" /> : undefined
     }
@@ -171,6 +156,42 @@ export default class MostrarTodasMensagens extends React.Component {
         this.loadMensagens()
     }
 
+    onClickMostrarUsuario(username){
+        this.setState({
+            username: username,
+            selectedContent: Selected.MOSTRARUSUARIO
+        })
+    }
+    
+    onClickLinkHome(){
+        this.setState({
+            setSelectedContent: Selected.MENSAGENSRECEBIDAS
+        })
+    }
+
+    onClickPesquisarUsuarios(){
+        this.setState({
+            selectedContent: Selected.PESQUISARUSUARIOS
+        })
+    }
+
+    onClickPesquisarMensagens(){
+        this.setState({
+            selectedContent: Selected.PESQUISARMENSAGENS
+        })
+    }
+
+    onClickLinkEnviadas(){
+        this.setState({
+            selectedContent: Selected.MENSAGENSENVIADAS
+        })
+    }
+
+    onClickLinkTodasMensagens(){
+        this.setState({
+            selectedContent: Selected.TODASMENSAGENS
+        })
+    }
     onClickEnviarMensagem(){
         MensagemService.salvarMensagem(this.state.destinatario, this.state.msg)
         .then(then =>{
@@ -298,16 +319,36 @@ export default class MostrarTodasMensagens extends React.Component {
         {
             return <Redirect to ={'/mensagem/usuario/' + `${this.state.username}`} />
         }
+        if(this.state.selectedContent === Selected.PESQUISARMENSAGENS)
+        {
+            return <Redirect to ={'/mensagem/todas/' + `${this.state.mensagemParaPesquisar}`} />
+        }
+        if(this.state.selectedContent === Selected.PESQUISARUSUARIOS)
+        {
+            return <Redirect to ={'/buscar/usuarios/' + `${this.state.usuarioParaPesquisar}`} />
+        }
+        if(this.state.selectedContent === Selected.MENSAGENSRECEBIDAS)
+        {
+            return <Redirect to={'/home'} />
+        }
+        if(this.state.selectedContent === Selected.MENSAGENSENVIADAS)
+        {
+            return <Redirect to={'/mensagem/enviadas'} />
+        }
+        if(this.state.selectedContent === Selected.TODASMENSAGENS)
+        {
+            return <Redirect to={'/mensagem/todas'} />
+        }
         if( this.state.selectedContent === Selected.LOGIN){
             return <Redirect to='/' />
         }
         return <div className="Home">
         <div className="navBar">
-            <div className="navbar--buttons">
+        <div className="navbar--buttons">
                 <span className="Home--button" onClick={this.onClickLinkEscrever}><h5>Escrever mensagem</h5></span>
-                <h3><span className="Home--link" onClick={this.onClickLinkMinhasReservas}>Caixa de Entrada</span></h3>
-                <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Enviadas</span></h3>
-                <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Editar Perfil</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkHome}>Caixa de Entrada</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkEnviadas}>Enviadas</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkTodasMensagens}>Todas mensagens</span></h3>
                 {this.renderSuccess()}
             </div>
         </div>

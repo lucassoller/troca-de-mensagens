@@ -34,7 +34,7 @@ export default class RegisterForm extends React.Component {
             username: '',
             senha: '',
             confirmarSenha: '',
-            foto: '',
+            nome: '',
             error: '',
             registered:''
         }
@@ -59,7 +59,7 @@ export default class RegisterForm extends React.Component {
     onClickRegisterButton() {
         const account = this.state
             RegisterService
-            .register(account.username, account.senha, account.confirmarSenha, account.foto)
+            .register(account.username, account.nome, account.senha, account.confirmarSenha)
             .then((result) => {
                 this.setState(this.getInitialState())
                 this.success()
@@ -103,6 +103,14 @@ export default class RegisterForm extends React.Component {
                             type="text"
                         />
                         <Input
+                            label="Nome"
+                            value={this.state.nome}
+                            name="nome"
+                            placeholder="Digite o nome"
+                            handdleChange={this.handdleChange}
+                            type="text"
+                        />
+                        <Input
                             label="Senha"
                             value={this.state.senha}
                             name="senha"
@@ -118,14 +126,6 @@ export default class RegisterForm extends React.Component {
                             placeholder="Confirme sua senha"
                             handdleChange={this.handdleChange}
                             type="password"
-                        />
-                        <Input
-                            label="Foto"
-                            value={this.state.foto}
-                            name="foto"
-                            placeholder="(url)"
-                            handdleChange={this.handdleChange}
-                            type="text"
                         />
                         <Button type="button"
                             text="Registrar"

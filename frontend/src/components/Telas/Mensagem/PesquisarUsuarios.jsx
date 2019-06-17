@@ -1,10 +1,16 @@
 import React from 'react'
+import Modal from '../../generic/Modal/Modal'
 import { Redirect} from 'react-router-dom'
 import Alert from '../../generic/Alert/Alert'
 import Selected from '../../../SelectedContents'
+import MensagemService from '../../../Services/MensagemService'
 import UsuarioService from '../../../Services/UsuarioService'
 import './MostrarTodasMensagens.css'
 import LoginService  from '../../../Services/LoginService'
+import UsuarioCard from './UsuarioCard'
+import Input from '../../generic/Input/Input'
+import Button from '../../generic/Button/Button'
+import TextArea from '../../generic/TextArea/TextArea'
 export default class MostrarTodasMensagens extends React.Component {
 
     constructor() {
@@ -30,8 +36,13 @@ export default class MostrarTodasMensagens extends React.Component {
         this.onClickMostrarUsuario = this.onClickMostrarUsuario.bind(this)
         this.onClickAnterior = this.onClickAnterior.bind(this)
         this.onClickProximo = this.onClickProximo.bind(this)
+        this.onCloseModal = this.onCloseModal.bind(this)
+        this.onClickEnviarMensagem = this.onClickEnviarMensagem.bind(this)
+        this.onClickLinkEscrever = this.onClickLinkEscrever.bind(this)
         this.onClickPesquisarUsuarios = this.onClickPesquisarUsuarios.bind(this)
         this.onClickPesquisarMensagens = this.onClickPesquisarMensagens.bind(this)
+        this.onClickLinkEnviadas = this.onClickLinkEnviadas.bind(this)
+        this.onClickLinkTodasMensagens = this.onClickLinkTodasMensagens.bind(this)
     }
 
     setSelectedContent(content) {
@@ -41,15 +52,10 @@ export default class MostrarTodasMensagens extends React.Component {
     }
 
     componentDidMount() {
+        this.setState({
+            selectedContent: 'NONE'
+        })
         this.loadUsuarios()
-    }
-
-    renderInicial(){
-        if(this.state.numeroAtual < 10){
-            return this.state.numeroAtual;
-        }else{
-            return this.state.numeroAtual - 9
-        }
     }
 
     loadUsuarios(){
@@ -111,7 +117,9 @@ export default class MostrarTodasMensagens extends React.Component {
 
 
     onClickLinkHome(){
-        this.setSelectedContent(Selected.HOME)
+        this.setState({
+            selectedContent: Selected.MENSAGENSRECEBIDAS
+        })
     }
 
     onClickPesquisarUsuarios(){
@@ -134,6 +142,14 @@ export default class MostrarTodasMensagens extends React.Component {
         return this.state.error ? <Alert text={this.state.error} alertType="danger" /> : undefined
     }
 
+    renderTipoUsuario(mensagem){
+        if(mensagem.destinatario.username === LoginService.getUserName()){
+            return mensagem.remetente
+        }else{
+            return mensagem.destinatario
+        }
+    }
+
     onClickMostrarUsuario(username){
         this.setState({
             username: username,
@@ -142,11 +158,35 @@ export default class MostrarTodasMensagens extends React.Component {
     }
 
     onClickAnterior(){
-        this.loadUsuariosAnteriores()
+        this.loadMensagensAnteriores()
     }
 
     onClickProximo(){     
-        this.loadUsuarios()
+        this.loadMensagens()
+    }
+
+    onClickLinkEnviadas(){
+        this.setState({
+            selectedContent: Selected.MENSAGENSENVIADAS
+        })
+    }
+
+    onClickLinkTodasMensagens(){
+        this.setState({
+            selectedContent: Selected.TODASMENSAGENS
+        })
+    }
+
+    onClickEnviarMensagem(){
+        MensagemService.salvarMensagem(this.state.destinatario, this.state.msg)
+        .then(then =>{
+            this.setState({
+                success: true,
+                paginaAtual : this.state.paginaAtual - 1
+            })
+            this.onCloseModal() 
+            this.loadMensagens()          
+        })
     }
 
     renderBotaoAnterior(){
@@ -164,6 +204,78 @@ export default class MostrarTodasMensagens extends React.Component {
             return <span className="proximo ativado" onClick={this.onClickProximo}>></span>        
         }
     }
+
+    renderSuccess(){
+        if(this.state.success){
+            return <div className="sucesso">
+                Mensagem Enviada
+            </div>
+        }
+    }
+
+    getInitialState() {
+        return {
+            destinatario: '',
+            msg: ''
+        }
+    }
+
+    handdleChange(event) {
+        const target = event.target
+        const value = target.value
+        const name = target.name
+        this.setState({
+            [name]: value
+        })
+    }
+    getShowClass() {
+        const showClass = this.state.modal ? 'Modal--show' : ''
+        return `Modal ${showClass}`
+
+    }
+
+    renderInicial(){
+        if(this.state.numeroAtual < 10){
+            return this.state.numeroAtual;
+        }else{
+            return this.state.numeroAtual - 9
+        }
+    }
+
+    renderModal() {
+        return <div className={this.getShowClass()}>
+            <div className="modal-dialog" role="document">
+                {this.renderErrorModal()}
+                <div className="modal-content">
+                    <div className="modal-header">
+                        <h5 className="modal-title">Enviar Mensagem</h5>
+                    </div>
+                    <div className="modal-body">
+                    <Input
+                        label="Destinatários"
+                        value={this.state.destinatario}
+                        name="destinatario"
+                        handdleChange={this.handdleChange}
+                        type="text"
+                    />
+                    <TextArea 
+                        label="Mensagem" 
+                        value={this.state.msg}
+                        name="msg"
+                        handdleChange={this.handdleChange}
+                        type="text"
+                    />
+                                  
+                    </div>
+                    <div className="modal-footer">
+                        <Button classButton="secondary" onClick={this.onCloseModal} text="Cancelar" />
+                        <Button classButton="success" onClick={this.onClickEnviarMensagem} text="Enviar" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
 
     renderUsuarios(){
         const usuarios = this.state.usuarios.map((usuario) => {
@@ -185,6 +297,26 @@ export default class MostrarTodasMensagens extends React.Component {
         {
             return <Redirect to ={'/mensagem/usuario/' + `${this.state.username}`} />
         }
+        if(this.state.selectedContent === Selected.PESQUISARMENSAGENS)
+        {
+            return <Redirect to ={'/mensagem/todas/' + `${this.state.mensagemParaPesquisar}`} />
+        }
+        if(this.state.selectedContent === Selected.PESQUISARUSUARIOS)
+        {
+            return <Redirect to ={'/buscar/usuarios/' + `${this.state.usuarioParaPesquisar}`} />
+        }
+        if(this.state.selectedContent === Selected.MENSAGENSRECEBIDAS)
+        {
+            return <Redirect to={'/home'} />
+        }
+        if(this.state.selectedContent === Selected.MENSAGENSENVIADAS)
+        {
+            return <Redirect to={'/mensagem/enviadas'} />
+        }
+        if(this.state.selectedContent === Selected.TODASMENSAGENS)
+        {
+            return <Redirect to={'/mensagem/todas'} />
+        }
         if( this.state.selectedContent === Selected.LOGIN){
             return <Redirect to='/' />
         }
@@ -192,9 +324,9 @@ export default class MostrarTodasMensagens extends React.Component {
         <div className="navBar">
             <div className="navbar--buttons">
                 <span className="Home--button" onClick={this.onClickLinkEscrever}><h5>Escrever mensagem</h5></span>
-                <h3><span className="Home--link" onClick={this.onClickLinkMinhasReservas}>Caixa de Entrada</span></h3>
-                <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Enviadas</span></h3>
-                <h3><span className="Home--link" onClick={this.onClickLinkReservarSuites}>Editar Perfil</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkHome}>Caixa de Entrada</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkEnviadas}>Enviadas</span></h3>
+                <h3><span className="Home--link" onClick={this.onClickLinkTodasMensagens}>Todas mensagens</span></h3>
                 {this.renderSuccess()}
             </div>
         </div>
@@ -226,7 +358,7 @@ export default class MostrarTodasMensagens extends React.Component {
             </div>
             <div className="page">
                 <div className="pagina">
-                    {this.renderInicial()} - {this.state.numeroAtual} de {this.state.numeroUsuarios} usuários
+                    {this.renderInicial()} - {this.state.numeroAtual} de {this.state.numeroUsuarios} usuarios
                 <div className="botoes">
                     {this.renderBotaoAnterior()}
                     {this.renderBotaoProximo()}
