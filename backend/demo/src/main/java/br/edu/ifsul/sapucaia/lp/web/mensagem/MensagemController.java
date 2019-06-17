@@ -32,9 +32,6 @@ public class MensagemController {
 	@Autowired
 	private BuscarMensagemPorUsuarioService buscarMensagemPorUsuario;
 
-	// @Autowired 
-	// private BuscarMensagensPorPalavrasChave buscarMensagensPorPalavrasChave;
-
 	@Autowired
 	private BuscarMensagensPorRemetenteService buscarMensagensPorRemetente;
 

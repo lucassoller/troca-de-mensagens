@@ -7,18 +7,12 @@ import MensagemService from '../../../Services/MensagemService'
 import './MostrarTodasMensagens.css'
 import LoginService  from '../../../Services/LoginService'
 import MensagemCard from './MensagemCard'
-import '../../Home/Home.css'
 export default class MostrarTodasMensagens extends React.Component {
 
     constructor() {
         super()
         this.state = {
-            selectedReserva: {},
-            selectedReservaToDelete: {},
-            suite: {},
-            reservas: [],
             error:'',
-            selectedContent: Selected.MINHASRESERVAS,
             mensagens: [],
             ultimaPagina: false,
             paginaAtual:0,

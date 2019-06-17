@@ -2,6 +2,44 @@
     margin-top: 100px;
     margin-left: 280px;
 }
+body{
+    background: rgb(243, 247, 247);
+}
+@keyframes sumir {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.inp{
+    width: 100px;
+}
+
+.inputs{
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    margin-left: 264px;
+}
+.sucesso{
+    width: 200px;
+    height: 40px;
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 80px;
+    background: rgb(3, 3, 3);
+    color: white;
+    font-size: 14pt;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: sumir 2s linear 1;
+}
 
 .Home--header{
     display: flex;
@@ -21,6 +59,7 @@
     margin-top: 4px;
     width: 10px;
     margin-right: 50px;
+    cursor: pointer;
 }
 
 .barra{
@@ -32,6 +71,22 @@
     justify-content: flex-end;
     font-size: 18pt;
     margin-right: 15px;
+}
+
+.Home--button{
+    height: 40px;
+    color: black;
+    background: white;
+    cursor: pointer;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user{
+    cursor: pointer;
 }
 .pagina{
     color: white;
@@ -52,6 +107,7 @@
     width: 100%;
 }
 .navBar{
+    color: white;
     margin-top: 50px;
     width: 280px;
     height: 100vh;
@@ -59,10 +115,18 @@
     background: #313131;
     z-index: 1;
     border-right: 1px solid #5f5e5e;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar--buttons{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
 }
 
 .Home--link{
-    color:#000000;
+    color: white;
     cursor: pointer;
 }
 

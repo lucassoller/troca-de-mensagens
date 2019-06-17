@@ -1,4 +1,5 @@
 import React from 'react'
+import './input.css'
 export default class Input extends React.Component {
 
     render() {
@@ -10,7 +11,8 @@ export default class Input extends React.Component {
                 type={this.props.type}
                 className="form-control"
                 name={this.props.name}
-                placeholder={this.props.placeholder} />
+                placeholder={this.props.placeholder} 
+                />
         </div>
     }
 
