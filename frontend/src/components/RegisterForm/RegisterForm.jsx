@@ -13,6 +13,7 @@ const SELECTED_CONTENTS = {
 }
 
 export default class RegisterForm extends React.Component {
+
     constructor() {
         super()
         this.state = this.getInitialState(),{
@@ -81,7 +82,7 @@ export default class RegisterForm extends React.Component {
 
     render() {
         if(this.state.selectedContent === SELECTED_CONTENTS.LOGIN){
-            <Redirect to='/' />
+            return <Redirect to='/' />
         }
 
         return (

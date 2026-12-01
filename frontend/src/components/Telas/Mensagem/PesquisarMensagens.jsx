@@ -211,17 +211,17 @@ export default class MostrarTodasMensagens extends React.Component {
 
     renderBotaoAnterior(){
         if(this.state.primeiraPagina){
-            return <span className="anterior desativado">></span>        
+            return <span className="anterior desativado">`{'>'}</span>
         }else{
-            return <span className="anterior ativado" onClick={this.onClickAnterior}>></span>        
+            return <span className="anterior ativado" onClick={this.onClickAnterior}>`{'>'}</span>
         }
     }
 
     renderBotaoProximo(){
         if(this.state.ultimaPagina){
-            return <span className="proximo desativado">></span>
+            return <span className="proximo desativado">`{'>'}</span>
         }else{
-            return <span className="proximo ativado" onClick={this.onClickProximo}>></span>        
+            return <span className="proximo ativado" onClick={this.onClickProximo}>`{'>'}</span>
         }
     }
 

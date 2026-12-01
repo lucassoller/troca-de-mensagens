@@ -1,5 +1,10 @@
 package br.edu.ifsul.sapucaia.lp.dominio;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.Date;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -8,7 +13,11 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 
+@Getter
+@Setter
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
 public class Mensagem {
 
 	@Id
@@ -22,58 +31,15 @@ public class Mensagem {
     @ManyToOne
 	@JoinColumn(name = "usuario_destinatario")
 	private Usuario destinatario;
+
 	private Date dataDeEnvio;
+
 	private String conteudo;
 
-	public Integer getId() {
-		return id;
-	}
-
-	public void setId(Integer id) {
-		this.id = id;
-	}
-
-	public Usuario getRemetente() {
-		return remetente;
-	}
-
-	public void setRemetente(Usuario remetente) {
-		this.remetente = remetente;
-	}
-
-	public Usuario getDestinatario() {
-		return destinatario;
-	}
-
-	public void setDestinatario(Usuario destinatario) {
-		this.destinatario = destinatario;
-	}
-
-	public String getConteudo() {
-		return conteudo;
-	}
-
-	public void setConteudo(String conteudo) {
-		this.conteudo = conteudo;
-	}
-
 	public Mensagem(Usuario remetente, Usuario destinatario, String conteudo) {
-		super();
 		this.remetente = remetente;
 		this.destinatario = destinatario;
 		this.conteudo = conteudo;
-		this.dataDeEnvio =  new Date();
-	}
-
-	public Mensagem() {
-		super();
-	}
-
-	public Date getDataDeEnvio() {
-		return dataDeEnvio;
-	}
-
-	public void setDataDeEnvio(Date dataDeEnvio) {
-		this.dataDeEnvio = dataDeEnvio;
+		this.dataDeEnvio = new Date();
 	}
 }
